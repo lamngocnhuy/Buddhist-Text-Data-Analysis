@@ -15,8 +15,9 @@ MERGED_OUT = ROOT / "data/all_chunks_merged.json"
 
 def process_txt_file(txt_path: Path):
     loader = TextLoader(str(txt_path), encoding="utf-8")
-    docs = loader.load()
+    docs = loader.load() 
     chunks = CharacterTextSplitter(chunk_size=750, chunk_overlap=100).split_documents(docs)
+    # chunks = CharacterTextSplitter(separator="。",chunk_size=750, chunk_overlap=100).split_documents(docs)
 
     relative_path = txt_path.relative_to(RAW_DIR)
     output_folder = OUTPUT_DIR / relative_path.parent
