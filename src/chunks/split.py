@@ -45,7 +45,6 @@ def build_and_save_split(test_size=0.2, random_state=42):
 
     print(f"Train: {len(train_entries)} bài")
     print(f"Test:  {len(test_entries)} bài")
-    print(f"Split info → {OUTPUT_SPLIT_INFO}")
 
     print("\nTrain:")
     print(train_folders_df["translator"].value_counts())
