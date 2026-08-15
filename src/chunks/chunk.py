@@ -20,6 +20,11 @@ def normalize_tid(tid):
         return f"T{num:04d}{letter}{suffix}"
     return tid
 
+def normalize_text(text):
+    text = re.sub(r"[ \\t]+", " ", text)
+    text = re.sub(r"\\n{2,}", "\\n", text)
+    return text.strip()
+
 
 def load_mapping(csv_path: Path) -> pd.DataFrame:
     """Load file mapping CSV và chuẩn hóa cột t_id."""
@@ -45,29 +50,52 @@ def get_valid_cb_files(mapping_df: pd.DataFrame):
 
     return valid_cb_files
 
+def sliding_window_chunks(text, chunk_size, overlap_ratio):
+    overlap = int(chunk_size * overlap_ratio)
+    if overlap >= chunk_size:
+        raise ValueError("overlap phải < chunk_size")
+    step = chunk_size - overlap
+    chunks = []
+    for start in range(0, len(text), step):
+        chunk = text[start:start + chunk_size]
+        if not chunk:
+            break
+        chunks.append(chunk)
+        if start + chunk_size >= len(text):
+            break
+    return chunks
 
-def process_txt_file(txt_path: Path, translator: str, chunk_size=500, separators=["。", "\n", "，", ""]):
-    """Xử lý một file CB.txt: đọc nội dung, tách thành chunks và save vào file JSON."""
-    loader = TextLoader(str(txt_path), encoding="utf-8")
-    docs = loader.load()
-    chunks = RecursiveCharacterTextSplitter(
-        separators=separators,
+def process_txt_file(txt_path: Path,translator: str,chunk_size=500,overlap_ratio=0.10):
+    """Xử lý một file CB.txt: đọc nội dung, chuẩn hóa, chunk, và lưu vào file JSON."""
+    text = txt_path.read_text(encoding="utf-8")
+    text = normalize_text(text)
+    chunks = sliding_window_chunks(
+        text,
         chunk_size=chunk_size,
-        chunk_overlap=int(chunk_size * 0.1),
-        keep_separator=True,
-    ).split_documents(docs)
-
+        overlap_ratio=overlap_ratio
+    )
     relative_path = txt_path.relative_to(RAW_DIR)
     output_folder = CHUNKS_DIR / relative_path.parent
     output_folder.mkdir(parents=True, exist_ok=True)
-
     output_path = output_folder / f"{txt_path.stem}_chunks.json"
-    data = [{
-            "content": c.page_content,
-            "metadata": {**c.metadata, "translator": translator},
-        } for c in chunks]
+
+    data = [
+        {
+            "content": chunk,
+            "metadata": {
+                "source": str(txt_path),
+                "translator": translator,
+                "chunk_size": chunk_size,
+                "overlap_ratio": overlap_ratio,
+            },
+        }
+        for chunk in chunks
+    ]
+
     with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(data,f,ensure_ascii=False,indent=2)
+
+    return output_path, len(chunks)
 
 
 def process_all_cb_files(cb_files, mapping_df: pd.DataFrame):
