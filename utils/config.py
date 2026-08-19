@@ -1,5 +1,5 @@
 from pathlib import Path
-
+from transformers import AutoModel, AutoTokenizer
 ROOT = Path(__file__).resolve().parents[1]  
 
 RAW_DIR = ROOT / "data" / "01_raw"
@@ -12,5 +12,10 @@ OUTPUT_TEST = ROOT / "data"  / "test.json"
 OUTPUT_SPLIT_INFO = ROOT / "data" / "split_folders.csv"
 
 
-GUWENBERT_MODEL_NAME = "ethanyt/guwenbert-base"
-MAX_TOKENS = 512
+EMB = {
+    'model_name': 'ethanyt/guwenbert-base',
+    'max_length': '512',
+    'default_idf': 1.0
+}
+MODEL = AutoModel.from_pretrained(EMB['model_name'])
+TOKENIZER = AutoTokenizer.from_pretrained(EMB['model_name'])

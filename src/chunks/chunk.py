@@ -1,12 +1,9 @@
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import TextLoader
 from pathlib import Path
 import json
 import re
 import pandas as pd
 import logging
 from utils.config import (RAW_DIR, CHUNKS_DIR, MERGED_FILE, MAPPING_CSV)
-logging.getLogger("langchain_text_splitters").setLevel(logging.ERROR)
 
 def normalize_tid(tid):
     """Chuẩn hóa t_id thành định dạng Txxxx[A-Z][-n] (ví dụ: T0001, T0001A, T0001-2)."""
