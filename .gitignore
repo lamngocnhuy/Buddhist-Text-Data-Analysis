@@ -1,6 +1,6 @@
 #raw data
 data/01_raw/
-
+data/02_catalogue/T
 # Python cache
 __pycache__/
 *.pyc
@@ -25,3 +25,4 @@ Thumbs.db
 *.egg-info/
 dist/
 build/
+
