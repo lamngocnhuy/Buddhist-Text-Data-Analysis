@@ -1,251 +1,93 @@
+import json
 import re
-from typing import Optional
+import unicodedata
+import pandas as pd
 
-VARIANT_MAP = {
-    "於": "于",
-    "爲": "為",
-    "眞": "真",
-    "衆": "眾",
-    "説": "說",
-    "啓": "啟",
-    "査": "查",
-    "无": "無",
-    "髙": "高",
-    "冨": "富",
-    "隷": "隸",
-    "决": "決",
-    "尽": "盡",
-    "献": "獻",
-    "礼": "禮",
-    "気": "氣",
-    "処": "處",
-    "余": "餘",
-    "并": "並",
-    "冲": "沖",
-    "凈": "淨",
-    "净": "淨",
-    "别": "別",
-    "刧": "劫",
-    "劔": "劍",
-    "剱": "劍",
-    "勅": "敕",
-    "勑": "敕",
-    "厠": "廁",
-    "叅": "參",
-    "参": "參",
-    "吿": "告",
-    "唄": "唄",
-    "喻": "喻",
-    "嘆": "歎",
-    "嚴": "嚴",
-    "囘": "回",
-    "圓": "圓",
-    "圣": "聖",
-    "坏": "壞",
-    "垢": "垢",
-    "堅": "堅",
-    "塜": "塚",
-    "塲": "場",
-    "增": "增",
-    "壊": "壞",
-    "夲": "本",
-    "妬": "妒",
-    "姊": "姐",
-    "娯": "娛",
-    "婬": "淫",
-    "媿": "愧",
-    "嫉": "嫉",
-    "宂": "冗",
-    "寃": "冤",
-    "対": "對",
-    "尓": "爾",
-    "屍": "屍",
-    "嵗": "歲",
-    "巗": "巖",
-    "巻": "卷",
-    "帋": "紙",
-    "廰": "廳",
-    "廾": "廿",
-    "弃": "棄",
-    "弍": "貳",
-    "弐": "貳",
-    "彌": "彌",
-    "彿": "彿",
-    "徧": "遍",
-    "恒": "恆",
-    "悞": "誤",
-    "惣": "總",
-    "愽": "博",
-    "戯": "戲",
-    "戸": "戶",
-    "抂": "枉",
-    "捴": "總",
-    "揺": "搖",
-    "擥": "攬",
-    "攅": "攢",
-    "旣": "既",
-    "昬": "昏",
-    "晉": "晉",
-    "晩": "晚",
-    "暁": "曉",
-    "曁": "暨",
-    "権": "權",
-    "歴": "歷",
-    "歸": "歸",
-    "殁": "歿",
-    "殻": "殼",
-    "毎": "每",
-    "氈": "氈",
-    "氷": "冰",
-    "沍": "涸",
-    "洩": "泄",
-    "淂": "得",
-    "渕": "淵",
-    "満": "滿",
-    "溪": "溪",
-    "澁": "澀",
-    "灯": "燈",
-    "焔": "焰",
-    "煗": "暖",
-    "煖": "暖",
-    "熈": "熙",
-    "爇": "爇",
-    "牀": "床",
-    "犲": "豺",
-    "狀": "狀",
-    "獣": "獸",
-    "瓶": "瓶",
-    "産": "產",
-    "皃": "貌",
-    "盖": "蓋",
-    "盡": "盡",
-    "眎": "視",
-    "眠": "眠",
-    "睠": "眷",
-    "瞋": "瞋",
-    "礙": "礙",
-    "禆": "裨",
-    "禪": "禪",
-    "秔": "粳",
-    "稱": "稱",
-    "穉": "稚",
-    "竒": "奇",
-    "竪": "豎",
-    "筯": "箸",
-    "簀": "簀",
-    "縁": "緣",
-    "繋": "繫",
-    "缾": "瓶",
-    "羮": "羹",
-    "耻": "恥",
-    "耎": "軟",
-    "聡": "聰",
-    "脉": "脈",
-    "脣": "唇",
-    "臈": "臘",
-    "與": "與",
-    "舎": "舍",
-    "舘": "館",
-    "苐": "第",
-    "莭": "節",
-    "菴": "庵",
-    "萠": "萌",
-    "萬": "萬",
-    "蒭": "芻",
-    "蔵": "藏",
-    "蕐": "華",
-    "薗": "園",
-    "蚊": "蚊",
-    "衆": "眾",
-    "衞": "衛",
-    "袠": "帙",
-    "裡": "裏",
-    "褁": "裹",
-    "覔": "覓",
-    "觧": "解",
-    "訓": "訓",
-    "訫": "信",
-    "誦": "誦",
-    "諠": "諼",
-    "謌": "歌",
-    "谿": "溪",
-    "貎": "貌",
-    "賎": "賤",
-    "赱": "走",
-    "跡": "跡",
-    "軰": "輩",
-    "辨": "辦",
-    "辺": "邊",
-    "迯": "逃",
-    "逺": "遠",
-    "遅": "遲",
-    "邉": "邊",
-    "郄": "郤",
-    "醯": "醯",
-    "釡": "釜",
-    "釼": "劍",
-    "鉢": "缽",
-    "銕": "鐵",
-    "鋡": "含",
-    "錬": "鍊",
-    "鐡": "鐵",
-    "闘": "鬥",
-    "阨": "厄",
-    "陁": "陀",
-    "隂": "陰",
-    "隨": "隨",
-    "雑": "雜",
-    "靉": "靉",
-    "頬": "頰",
-    "頴": "穎",
-    "頼": "賴",
-    "顚": "顛",
-    "餝": "飾",
-    "饑": "飢",
-    "驩": "歡",
-    "髄": "髓",
-    "髪": "髮",
-    "鬦": "鬥",
-    "鮮": "鮮",
-    "麁": "麤",
-    "黙": "默",
-    "鼔": "鼓",
-    "齊": "齊",
-    "齋": "齋",
-}
+# Các khoảng Unicode chứa chữ Hán (gồm cả khối mở rộng hay gặp trong CBETA)
+CJK_RANGES = "\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff"
+
+# Giữ cả dạng ASCII làm dự phòng: NFKC biến … thành "..." nên vẫn cần dấu chấm ASCII.
+PUNCTUATION = "，。、；：？！「」『』（）〔〕【】《》〈〉…—·,.;:?!\"'()[]"
+
+# NFKC chuyển dấu câu fullwidth về ASCII (，-> , ; ？-> ? ; ；-> ; ...).
+PUNCT_MAP = str.maketrans({
+    ",": "，",
+    ";": "；",
+    ":": "：",
+    "?": "？",
+    "!": "！",
+    "(": "（",
+    ")": "）",
+})
+
+RE_NOT_CJK = re.compile(f"[^{CJK_RANGES}]")
+RE_PUNCT = re.compile(f"[{re.escape(PUNCTUATION)}]")
+RE_BRACKET = re.compile(r"【[^】]*】|〔[^〕]*〕|\[[^\]]*\]")  # nhãn biên tập, dị bản
+RE_NOISE = re.compile(r"[A-Za-z0-9〓▆■□※�]+")               # mã kinh, chữ khuyết
+RE_SPACE = re.compile(r"\s+")
+RE_SENTENCE = re.compile(r"[。！？；]+")
 
 
-def clean_classical_chinese(text: str, keep_punctuation: bool = False, normalize_variants: bool = True, min_length: int = 50):
-    if not isinstance(text, str) or not text.strip():
-        return None
-
-    text = re.sub(r"\s+", "", text)
-
-    if normalize_variants:
-        text = "".join(VARIANT_MAP.get(ch, ch) for ch in text)
-
-    if keep_punctuation:
-        text = re.sub(
-            r"[^\u4e00-\u9fff\u3400-\u4dbf"
-            r"。，,、；：？！「」『』（）【】—…·]",
-            "",
-            text,
-        )
-    else:
-        text = re.sub(r"[^\u4e00-\u9fff\u3400-\u4dbf]", "", text)
-
-    if len(text) < min_length:
-        return None
-
+def normalize_text(text):
+    if not isinstance(text, str):
+        return ""
+    text = unicodedata.normalize("NFKC", text)
+    text = text.translate(PUNCT_MAP)  # trả dấu câu về dạng CJK, xem PUNCT_MAP
+    text = RE_BRACKET.sub("", text)
+    text = RE_NOISE.sub("", text)
+    text = RE_SPACE.sub("", text)  # bỏ luôn xuống dòng của bản gốc
     return text
 
 
-def preprocess_chunk(chunk: dict, text_key: str = "content"):
-    cleaned = clean_classical_chinese(chunk.get(text_key, ""))
-    if cleaned is None:
-        return None
+def clean_text(text):
+    return RE_NOT_CJK.sub("", normalize_text(text))
 
-    new_chunk = chunk.copy()
-    new_chunk["text_clean"] = cleaned
-    new_chunk["char_length"] = len(cleaned)
-    return new_chunk
+
+def split_sentences(text):
+    return [s for s in RE_SENTENCE.split(text) if s]
+
+
+def load_chunks(path):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if isinstance(data, dict):
+        data = [data]
+
+    rows = []
+    for entry in data:
+        folder = entry.get("folder", "UNKNOWN")
+        for chunk in entry.get("chunks", []):
+            meta = chunk.get("metadata", {})
+            rows.append({
+                "folder": folder,
+                "translator": meta.get("translator") or entry.get("translator") or "UNKNOWN",
+                "chunk_size": meta.get("chunk_size"),
+                "overlap_ratio": meta.get("overlap_ratio"),
+                "text_raw": chunk.get("content", ""),
+            })
+
+    df = pd.DataFrame(rows)
+    if df.empty:
+        raise ValueError(f"Không đọc được chunk nào từ {path}")
+
+    # Đánh mã chunk theo dạng T0097_0000, T0097_0001, ...
+    df["chunk_id"] = df["folder"] + "_" + df.groupby("folder").cumcount().astype(str).str.zfill(4)
+    return df[["chunk_id", "folder", "translator", "chunk_size", "overlap_ratio", "text_raw"]]
+
+
+def preprocess_chunks(df, min_chars=50, verbose=True):
+    df = df.copy()
+    df["text_punct"] = df["text_raw"].apply(normalize_text)
+    df["text_clean"] = df["text_punct"].apply(lambda t: RE_NOT_CJK.sub("", t))
+    df["n_chars"] = df["text_clean"].str.len()
+
+    n_before = len(df)
+    df = df[df["n_chars"] >= min_chars].reset_index(drop=True)
+
+    if verbose:
+        print(f"Tổng chunk       : {n_before:,}")
+        print(f"Bỏ do quá ngắn   : {n_before - len(df):,} (< {min_chars} ký tự)")
+        print(f"Còn lại          : {len(df):,}")
+        print(f"Độ dài trung bình: {df['n_chars'].mean():.0f} ký tự")
+        print(f"Số tác phẩm      : {df['folder'].nunique()} | "f"Số dịch giả: {df['translator'].nunique()}")
+    return df

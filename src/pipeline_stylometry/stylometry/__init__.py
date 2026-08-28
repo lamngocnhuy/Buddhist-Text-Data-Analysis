@@ -1,2 +1,46 @@
-from .feature_extractor import StylometryFeatureExtractor, build_feature_matrix
-from .feature_validation import validate_feature_matrix, compare_feature_distributions, assert_no_group_overlap
+from .preprocess import (
+    load_chunks,
+    preprocess_chunks,
+    normalize_text,
+    clean_text,
+    split_sentences,
+    PUNCTUATION,
+    PUNCT_MAP,
+)
+from .features_char_ngram import (
+    build_char_ngram_vectorizer,
+    get_char_feature_names,
+    count_by_ngram_order,
+    top_ngrams_by_class,
+)
+from .features_function_words import (
+    FUNCTION_WORDS,
+    get_word_list,
+    count_function_words,
+    extract_function_word_features,
+)
+from .features_statistical import (
+    ttr,
+    mattr,
+    yule_k,
+    shannon_entropy,
+    compute_statistical_features,
+    extract_statistical_features,
+)
+from .feature_extractor import (
+    StylometryFeatureExtractor,
+    build_feature_matrix,
+    rescale_blocks,
+)
+
+__all__ = [
+    "load_chunks", "preprocess_chunks", "normalize_text", "clean_text", "split_sentences",
+    "PUNCTUATION", "PUNCT_MAP",
+    "build_char_ngram_vectorizer", "get_char_feature_names", "count_by_ngram_order",
+    "top_ngrams_by_class",
+    "FUNCTION_WORDS", "get_word_list", "count_function_words",
+    "extract_function_word_features",
+    "ttr", "mattr", "yule_k", "shannon_entropy",
+    "compute_statistical_features", "extract_statistical_features",
+    "StylometryFeatureExtractor", "build_feature_matrix", "rescale_blocks",
+]

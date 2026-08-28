@@ -1,0 +1,22 @@
+{
+  "ngram_range": [
+    1,
+    3
+  ],
+  "max_features": 5000,
+  "min_df": 3,
+  "max_df": 0.95,
+  "include_formula": true,
+  "mattr_window": 100,
+  "use_char": true,
+  "use_fw": true,
+  "use_stat": true,
+  "scale_dense": true,
+  "dense_weight": 0.125,
+  "min_chars": 50,
+  "blocks": {
+    "char": 5000,
+    "fw": 147,
+    "stat": 27
+  }
+}
