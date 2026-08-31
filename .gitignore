@@ -1,6 +1,6 @@
 #raw data
 data/01_raw/
-data/02_catalogue/T
+data/03_chunks/raw_chunks
 # Python cache
 __pycache__/
 *.pyc

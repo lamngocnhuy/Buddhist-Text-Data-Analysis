@@ -1,10 +1,8 @@
-from pathlib import Path
 import json
 import re
 import pandas as pd
-import logging
+from pathlib import Path
 from utils.config import (RAW_DIR, CHUNKS_DIR, MERGED_FILE, MAPPING_CSV)
-
 def normalize_tid(tid):
     """Chuẩn hóa t_id thành định dạng Txxxx[A-Z][-n] (ví dụ: T0001, T0001A, T0001-2)."""
     tid = str(tid).strip().upper()
@@ -36,7 +34,7 @@ def get_valid_cb_files(mapping_df: pd.DataFrame):
         (mapping_df["include_core"] == True) &
         (mapping_df["attribution_status"] == "canonical_attribution")
     ]
-    valid_folders = set(valid_df["folder"])
+    valid_folders = set(valid_df["t_id"])
 
     all_cb_files = [p for p in RAW_DIR.rglob("*.txt") if p.name == "CB.txt"]
     valid_cb_files = [p for p in all_cb_files if p.parent.name in valid_folders]
@@ -72,7 +70,7 @@ def process_txt_file(txt_path: Path,translator: str,chunk_size=500,overlap_ratio
         overlap_ratio=overlap_ratio
     )
     relative_path = txt_path.relative_to(RAW_DIR)
-    output_folder = CHUNKS_DIR / relative_path.parent
+    output_folder = CHUNKS_DIR / "raw_chunks" / relative_path.parent
     output_folder.mkdir(parents=True, exist_ok=True)
     output_path = output_folder / f"{txt_path.stem}_chunks.json"
 
@@ -102,7 +100,7 @@ def process_all_cb_files(cb_files, mapping_df: pd.DataFrame):
     if not cb_files:
         print("Không có file CB.txt nào để xử lý")
         return
-    folder_to_translator = dict(zip(mapping_df["folder"], mapping_df["translator"]))
+    folder_to_translator = dict(zip(mapping_df["t_id"], mapping_df["translator"]))
     for cb_path in cb_files:
         folder_name = cb_path.parent.name
         translator = folder_to_translator.get(folder_name, "UNKNOWN")
@@ -114,14 +112,13 @@ def merge_all_chunks(mapping_df: pd.DataFrame = None):
     folder_info = {}
     if mapping_df is not None:
         for _, row in mapping_df.iterrows():
-            folder_info[row["folder"]] = {
+            folder_info[row["t_id"]] = {
                 "translator": row["translator"],
                 "attribution_status": row["attribution_status"],
                 "include_core": bool(row["include_core"]),
                 "type": row["type"],
                 "topic_primary": row["topic_primary"],
             }
-
     merged = []
     skipped_no_mapping = []
 

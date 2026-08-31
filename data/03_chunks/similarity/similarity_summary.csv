@@ -1,0 +1,7 @@
+method,mean,std,CV (std/|mean|),min,max,n_negative,n_total
+Train - IDF Mean (raw),0.9984,0.0012,0.0012,0.9859,0.9995,0,258
+Train - IDF Mean (centered),0.4524,0.2294,0.5071,-0.1429,0.9617,10,258
+Val - IDF Mean (raw),0.9985,0.0007,0.0007,0.9955,0.9993,0,86
+Val - IDF Mean (centered),0.4685,0.2192,0.4677,-0.0788,0.8831,2,86
+Test - IDF Mean (raw),0.9984,0.0008,0.0008,0.994,0.9995,0,89
+Test - IDF Mean (centered),0.468,0.2302,0.4918,-0.0579,0.9092,2,89

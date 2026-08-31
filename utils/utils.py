@@ -1,6 +1,7 @@
 import json
 import pandas as pd
-
+from utils.config import EMB
+from transformers import AutoModel, AutoTokenizer
 
 def load_dataset(file_path):
     try:
@@ -15,3 +16,8 @@ def load_dataset(file_path):
                 if line:
                     records.append(json.loads(line))
         return pd.DataFrame(records)
+
+def load_model_and_tokenizer():
+    model = AutoModel.from_pretrained(EMB["model_name"])
+    tokenizer = AutoTokenizer.from_pretrained(EMB["model_name"])
+    return model, tokenizer

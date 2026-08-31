@@ -1,26 +1,32 @@
-from pathlib import Path
 from transformers import AutoModel, AutoTokenizer
-ROOT = Path(__file__).resolve().parents[1]  
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 RAW_DIR = ROOT / "data" / "01_raw"
 CATALOGUE_DIR = ROOT / "data" / "02_catalogue"
 CHUNKS_DIR = ROOT / "data" / "03_chunks"
-MERGED_FILE = ROOT / "data" / "all_chunks_merged.json"
-SELECTED_CORPUS = ROOT / "data" / "02_catalogue" / "selected_corpus.csv"
+MERGED_FILE = CHUNKS_DIR /"chunks_merged.json"
+MAPPING_CSV = CATALOGUE_DIR / "final_corpus.csv"
+SELECTED_CORPUS = CATALOGUE_DIR / "selected_corpus.csv"
 
+#dataset
+OUTPUT_TRAIN = CHUNKS_DIR / "train.json"
+OUTPUT_VAL = CHUNKS_DIR / "val.json"
+OUTPUT_TEST = CHUNKS_DIR / "test.json"
+OUTPUT_SPLIT_INFO = CHUNKS_DIR / "split_folders.csv"
+
+#contextual
+EMB = {
+    "model_name": "ethanyt/guwenbert-base",
+    "max_length": 512,
+    "default_idf": 1.0,
+}
+
+
+#stylometry
 STYLOMETRY_DIR = ROOT / "data" / "04_stylometry"
 FIGURES_DIR = ROOT / "outputs" / "figures"
-
-OUTPUT_TRAIN = ROOT / "data"  / "train.json"
-OUTPUT_TEST = ROOT / "data"  / "test.json"
-OUTPUT_SPLIT_INFO = ROOT / "data" / "split_folders.csv"
-
-
-EMB = {
-    'model_name': 'ethanyt/guwenbert-base',
-    'max_length': '512',
-    'default_idf': 1.0
-}
 
 STYLOMETRY = {
     "min_chars": 50,
@@ -33,5 +39,4 @@ STYLOMETRY = {
     "dense_weight": 0.125,
 }
 
-MODEL = AutoModel.from_pretrained(EMB['model_name'])
-TOKENIZER = AutoTokenizer.from_pretrained(EMB['model_name'])
+
