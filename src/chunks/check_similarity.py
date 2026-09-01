@@ -28,7 +28,6 @@ def build_idf(corpus):
         token: math.log((total_docs + 1) / (freq + 1)) + 1.0
         for token, freq in doc_freq.items()
     }
-
     return idf
 
 

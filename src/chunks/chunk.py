@@ -117,6 +117,7 @@ def merge_all_chunks(mapping_df: pd.DataFrame = None):
                 "attribution_status": row["attribution_status"],
                 "include_core": bool(row["include_core"]),
                 "type": row["type"],
+                "topic_group": row["topic_group"],
                 "topic_primary": row["topic_primary"],
             }
     merged = []

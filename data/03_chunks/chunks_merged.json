@@ -34,6 +34,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -71,6 +72,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -126,6 +128,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -154,6 +157,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -200,6 +204,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -246,6 +251,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -283,6 +289,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -338,6 +345,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -456,6 +464,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -475,6 +484,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -503,6 +513,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Doctrinal",
     "topic_primary": "Doctrine"
   },
   {
@@ -531,6 +542,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -604,6 +616,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -659,6 +672,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -696,6 +710,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Doctrinal",
     "topic_primary": "Doctrine"
   },
   {
@@ -769,6 +784,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -797,6 +813,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -2112,6 +2129,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -2158,6 +2176,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -2204,6 +2223,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -2439,6 +2459,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -2467,6 +2488,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -4205,6 +4227,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -4539,6 +4562,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -7213,6 +7237,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -7619,6 +7644,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -7647,6 +7673,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -10159,6 +10186,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -17351,6 +17379,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -19206,6 +19235,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -19360,6 +19390,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -19541,6 +19572,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -19695,6 +19727,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -19786,6 +19819,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -19805,6 +19839,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -21732,6 +21767,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Lotus",
     "topic_primary": "Lotus"
   },
   {
@@ -24100,6 +24136,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Lotus",
     "topic_primary": "Lotus"
   },
   {
@@ -24983,6 +25020,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -25164,6 +25202,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -25264,6 +25303,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -26579,6 +26619,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -27804,6 +27845,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -28417,6 +28459,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -28445,6 +28488,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -29256,6 +29300,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -30688,6 +30733,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -30752,6 +30798,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -30834,6 +30881,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Bodhisattva_Path",
     "topic_primary": "Bodhicitta"
   },
   {
@@ -31015,6 +31063,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -31421,6 +31470,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -32007,6 +32057,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -32305,6 +32356,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -32531,6 +32583,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -32730,6 +32783,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Vinaya"
   },
   {
@@ -32758,6 +32812,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -32858,6 +32913,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -32976,6 +33032,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -33193,6 +33250,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -33482,6 +33540,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -34194,6 +34253,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -34249,6 +34309,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -34601,6 +34662,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -34701,6 +34763,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -34765,6 +34828,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Pure_Land",
     "topic_primary": "Amitabha"
   },
   {
@@ -34874,6 +34938,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Pure_Land",
     "topic_primary": "Pure_Land"
   },
   {
@@ -35415,6 +35480,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -35992,6 +36058,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -36569,6 +36636,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi"
   },
   {
@@ -36642,6 +36710,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -36697,6 +36766,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -36725,6 +36795,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Ritual",
     "topic_primary": "Ritual_Practice"
   },
   {
@@ -36762,6 +36833,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -38185,6 +38257,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -38924,6 +38997,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -39402,6 +39476,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -40447,6 +40522,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -41645,6 +41721,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -43545,6 +43622,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -43636,6 +43714,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -44033,6 +44112,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -46176,6 +46256,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -46402,6 +46483,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -46448,6 +46530,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -46746,6 +46829,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -46828,6 +46912,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -46883,6 +46968,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -47019,6 +47105,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Medicine",
     "topic_primary": "Medicine_Buddhist"
   },
   {
@@ -47344,6 +47431,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Medicine",
     "topic_primary": "Medicine_Buddhist"
   },
   {
@@ -47435,6 +47523,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -47526,6 +47615,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Maitreya",
     "topic_primary": "Maitreya"
   },
   {
@@ -47608,6 +47698,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Pure_Land",
     "topic_primary": "Pure_Land"
   },
   {
@@ -47816,6 +47907,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Maitreya",
     "topic_primary": "Maitreya"
   },
   {
@@ -48060,6 +48152,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -48223,6 +48316,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -48737,6 +48831,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -48828,6 +48923,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -48856,6 +48952,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -49586,6 +49683,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vimalakirti",
     "topic_primary": "Vimalakirti"
   },
   {
@@ -50631,6 +50729,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -50911,6 +51010,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -51515,6 +51615,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -52380,6 +52481,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -52534,6 +52636,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -52598,6 +52701,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -52689,6 +52793,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -52780,6 +52885,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -52880,6 +52986,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -52980,6 +53087,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -53044,6 +53152,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -53108,6 +53217,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Narrative",
     "topic_primary": "Buddhist_Narrative"
   },
   {
@@ -53154,6 +53264,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -53488,6 +53599,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -53552,6 +53664,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -53598,6 +53711,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -53635,6 +53749,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -53672,6 +53787,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -54789,6 +54905,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -55816,6 +55933,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -56357,6 +56475,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -56592,6 +56711,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -56620,6 +56740,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -56702,6 +56823,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -57585,6 +57707,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -57604,6 +57727,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -59180,6 +59304,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation_Manual"
   },
   {
@@ -59253,6 +59378,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation_Practice"
   },
   {
@@ -59290,6 +59416,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation_Practice"
   },
   {
@@ -60254,6 +60381,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation"
   },
   {
@@ -60858,6 +60986,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation"
   },
   {
@@ -60877,6 +61006,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -61283,6 +61413,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation"
   },
   {
@@ -61401,6 +61532,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation"
   },
   {
@@ -61492,6 +61624,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -62249,6 +62382,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -63033,6 +63167,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -63673,6 +63808,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -64052,6 +64188,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -64647,6 +64784,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi"
   },
   {
@@ -64828,6 +64966,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation"
   },
   {
@@ -64982,6 +65121,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -65370,6 +65510,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -66190,6 +66331,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -68918,6 +69060,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -70611,6 +70754,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -70810,6 +70954,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -71153,6 +71298,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Anuttarasraya"
   },
   {
@@ -71982,6 +72128,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Samdhinirmocana"
   },
   {
@@ -72109,6 +72256,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Samdhinirmocana"
   },
   {
@@ -72218,6 +72366,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Buddha_Bhumi"
   },
   {
@@ -72984,6 +73133,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -73021,6 +73171,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Ritual",
     "topic_primary": "Ritual_Practice"
   },
   {
@@ -73085,6 +73236,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -73194,6 +73346,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -73249,6 +73402,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Ritual",
     "topic_primary": "Ritual_Practice"
   },
   {
@@ -73358,6 +73512,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -73458,6 +73613,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -73522,6 +73678,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Doctrinal",
     "topic_primary": "Doctrine"
   },
   {
@@ -73775,6 +73932,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Doctrinal",
     "topic_primary": "Doctrine"
   },
   {
@@ -73839,6 +73997,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -73912,6 +74071,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -73985,6 +74145,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Doctrinal",
     "topic_primary": "Doctrine"
   },
   {
@@ -74040,6 +74201,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -75220,6 +75382,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -75266,6 +75429,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Doctrinal",
     "topic_primary": "Doctrine"
   },
   {
@@ -75330,6 +75494,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -75358,6 +75523,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -75386,6 +75552,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -75414,6 +75581,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -75460,6 +75628,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Ritual",
     "topic_primary": "Impermanence_Practice"
   },
   {
@@ -75542,6 +75711,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -76047,6 +76217,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -76156,6 +76327,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -76229,6 +76401,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -76473,6 +76646,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -76924,6 +77098,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Samadhi_Dharani"
   },
   {
@@ -77231,6 +77406,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -77295,6 +77471,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -77341,6 +77518,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -77378,6 +77556,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -77433,6 +77612,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -77920,6 +78100,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -78029,6 +78210,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -78156,6 +78338,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -78355,6 +78538,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -78419,6 +78603,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -78726,6 +78911,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79078,6 +79264,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79124,6 +79311,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79170,6 +79358,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79198,6 +79387,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79640,6 +79830,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79677,6 +79868,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79741,6 +79933,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79877,6 +80070,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -79986,6 +80180,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -80032,6 +80227,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -80069,6 +80265,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -80205,6 +80402,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -80242,6 +80440,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -80261,6 +80460,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -80397,6 +80597,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -80470,6 +80671,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -80498,6 +80700,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -80607,6 +80810,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -80662,6 +80866,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -81599,6 +81804,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -82284,6 +82490,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -82375,6 +82582,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -82457,6 +82665,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -82638,6 +82847,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -82675,6 +82885,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -82829,6 +83040,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -82920,6 +83132,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -82948,6 +83161,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -83057,6 +83271,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -83085,6 +83300,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -83716,6 +83932,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -83780,6 +83997,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -84330,6 +84548,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -84430,6 +84649,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -84710,6 +84930,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -84738,6 +84959,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -84937,6 +85159,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -85010,6 +85233,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -85101,6 +85325,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -85345,6 +85570,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -85463,6 +85689,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Lotus_Mandala_Ritual"
   },
   {
@@ -85491,6 +85718,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -85852,6 +86080,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -85889,6 +86118,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -86403,6 +86633,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -86647,6 +86878,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -86783,6 +87015,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -86811,6 +87044,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -86875,6 +87109,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -86903,6 +87138,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -86985,6 +87221,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -87085,6 +87322,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -87221,6 +87459,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -87285,6 +87524,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -87358,6 +87598,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -87593,6 +87834,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -87621,6 +87863,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -87676,6 +87919,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -87929,6 +88173,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -87984,6 +88229,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -88021,6 +88267,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -88058,6 +88305,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -88365,6 +88613,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -88483,6 +88732,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -88574,6 +88824,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -88809,6 +89060,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -89062,6 +89314,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -89171,6 +89424,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -89667,6 +89921,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -89866,6 +90121,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -89912,6 +90168,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -90003,6 +90260,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -90130,6 +90388,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -90185,6 +90444,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -90312,6 +90572,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -90682,6 +90943,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -90782,6 +91044,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -90927,6 +91190,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -91036,6 +91300,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -91190,6 +91455,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -91254,6 +91520,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -91300,6 +91567,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -91454,6 +91722,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -91599,6 +91868,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -91726,6 +91996,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -91817,6 +92088,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -91926,6 +92198,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -92053,6 +92326,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -92180,6 +92454,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -92217,6 +92492,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -92272,6 +92548,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -92300,6 +92577,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -92337,6 +92615,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -92383,6 +92662,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -92438,6 +92718,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -92484,6 +92765,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -92593,6 +92875,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -92972,6 +93255,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -93162,6 +93446,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -93190,6 +93475,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -93245,6 +93531,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -93309,6 +93596,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -93355,6 +93643,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -93482,6 +93771,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -93519,6 +93809,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -93619,6 +93910,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -93818,6 +94110,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -93846,6 +94139,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -95566,6 +95860,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -95612,6 +95907,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -95658,6 +95954,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -95821,6 +96118,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -95993,6 +96291,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -96291,6 +96590,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -96337,6 +96637,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -96374,6 +96675,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -96582,6 +96884,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -96673,6 +96976,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -96818,6 +97122,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -96891,6 +97196,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -96928,6 +97234,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97001,6 +97308,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97083,6 +97391,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97174,6 +97483,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97247,6 +97557,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97374,6 +97685,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97402,6 +97714,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97529,6 +97842,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97575,6 +97889,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -97603,6 +97918,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97640,6 +97956,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97677,6 +97994,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -97804,6 +98122,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -98048,6 +98367,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -98130,6 +98450,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -98158,6 +98479,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -98231,6 +98553,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -98682,6 +99005,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -98728,6 +99052,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -98783,6 +99108,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -98919,6 +99245,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -98974,6 +99301,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -98993,6 +99321,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -99021,6 +99350,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -99049,6 +99379,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Medicine",
     "topic_primary": "Medicine_Buddhist"
   },
   {
@@ -99086,6 +99417,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -99105,6 +99437,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -99151,6 +99484,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -99179,6 +99513,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -99207,6 +99542,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -99361,6 +99697,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -99407,6 +99744,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -99435,6 +99773,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -99472,6 +99811,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Dharani",
     "topic_primary": "Dharani"
   },
   {
@@ -99743,6 +100083,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Vinaya"
   },
   {
@@ -109608,6 +109949,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -113542,6 +113884,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -114317,6 +114660,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -114453,6 +114797,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -114607,6 +114952,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -114950,6 +115296,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -118209,6 +118556,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -118282,6 +118630,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -122045,6 +122394,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -129399,6 +129749,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -130804,6 +131155,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -132407,6 +132759,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Vinaya"
   },
   {
@@ -132678,6 +133031,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -133012,6 +133366,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -133103,6 +133458,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -133194,6 +133550,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -136156,6 +136513,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Vinaya"
   },
   {
@@ -137210,6 +137568,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Mulasarvastivada_Vinaya"
   },
   {
@@ -137481,6 +137840,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Vinaya"
   },
   {
@@ -138004,6 +138364,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Vinaya"
   },
   {
@@ -138221,6 +138582,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Vinaya",
     "topic_primary": "Vinaya"
   },
   {
@@ -163152,6 +163514,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -163486,6 +163849,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -163550,6 +163914,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Prajnaparamita",
     "topic_primary": "Prajnaparamita"
   },
   {
@@ -167016,6 +167381,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -167098,6 +167464,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -167396,6 +167763,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -168648,6 +169016,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -171646,6 +172015,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -173735,6 +174105,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -176580,6 +176951,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -177013,6 +177385,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -179723,6 +180096,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -184215,6 +184589,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -216436,6 +216811,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -216752,6 +217128,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -216996,6 +217373,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -222073,6 +222451,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharmakosa"
   },
   {
@@ -227357,6 +227736,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharmakosa"
   },
   {
@@ -227736,6 +228116,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -242947,6 +243328,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -249680,6 +250062,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -250851,6 +251234,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Madhyamaka",
     "topic_primary": "Madhyamaka"
   },
   {
@@ -251140,6 +251524,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Madhyamaka",
     "topic_primary": "Madhyamaka"
   },
   {
@@ -251645,6 +252030,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Madhyamaka",
     "topic_primary": "Madhyamaka"
   },
   {
@@ -251781,6 +252167,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -253906,6 +254293,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -254267,6 +254655,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -273537,6 +273926,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -273727,6 +274117,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -274340,6 +274731,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation"
   },
   {
@@ -276258,6 +276650,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -276304,6 +276697,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -276386,6 +276780,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -276495,6 +276890,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Vimsatika"
   },
   {
@@ -276604,6 +277000,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -277271,6 +277668,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -277920,6 +278318,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Mahayanasamgraha"
   },
   {
@@ -278560,6 +278959,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Mahayanasamgraha"
   },
   {
@@ -282323,6 +282723,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Mahayanasamgrahabhasya"
   },
   {
@@ -284196,6 +284597,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -284629,6 +285031,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Madhyamaka",
     "topic_primary": "MadhyantaVibhaga"
   },
   {
@@ -285062,6 +285465,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -285144,6 +285548,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -288565,6 +288970,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -288737,6 +289143,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -289791,6 +290198,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -292483,6 +292891,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -292601,6 +293010,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Meditation",
     "topic_primary": "Meditation"
   },
   {
@@ -292791,6 +293201,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -293719,6 +294130,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -293810,6 +294222,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -293838,6 +294251,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Abhidharma",
     "topic_primary": "Abhidharma"
   },
   {
@@ -294028,6 +294442,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -294254,6 +294669,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Madhyamaka",
     "topic_primary": "Madhyamaka"
   },
   {
@@ -294651,6 +295067,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -294805,6 +295222,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Yogacara",
     "topic_primary": "Yogacara"
   },
   {
@@ -294851,6 +295269,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -294888,6 +295307,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -294925,6 +295345,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -295025,6 +295446,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -295044,6 +295466,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -295081,6 +295504,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -295199,6 +295623,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -295380,6 +295805,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -295570,6 +295996,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -295643,6 +296070,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Buddhist_Logic",
     "topic_primary": "Buddhist_Logic"
   },
   {
@@ -295923,6 +296351,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -296320,6 +296749,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -298157,6 +298587,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -302631,6 +303062,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -303505,6 +303937,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -303632,6 +304065,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -303696,6 +304130,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -304021,6 +304456,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Madhyamaka",
     "topic_primary": "Ratnavali"
   },
   {
@@ -304103,6 +304539,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana_Sastra",
     "topic_primary": "Buddhist_Treatise"
   },
   {
@@ -304410,6 +304847,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Bodhisattva_Path",
     "topic_primary": "Bodhicitta"
   },
   {
@@ -304501,6 +304939,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Esoteric",
     "topic_primary": "Dharani_Tantra"
   },
   {
@@ -304601,6 +305040,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   },
   {
@@ -304710,6 +305150,7 @@
     "attribution_status": "canonical_attribution",
     "include_core": true,
     "type": "whole",
+    "topic_group": "Mahayana",
     "topic_primary": "Mahayana_Sutra"
   }
 ]
