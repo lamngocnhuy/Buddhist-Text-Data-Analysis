@@ -38,4 +38,15 @@ STYLOMETRY = {
     "dense_weight": 0.125,
 }
 
+#classifier
+CHECKPOINTS_DIR = ROOT / "outputs" / "checkpoints"
+PREDICTIONS_DIR = ROOT / "outputs" / "predictions"
 
+CLASSIFIER = {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 5000,
+    "random_state": 42,
+    "seeds": (0, 1, 2, 3, 4),
+    "n_splits": 5,
+}

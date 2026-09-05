@@ -3,6 +3,7 @@ from collections import Counter
 import numpy as np
 from .preprocess import PUNCTUATION, split_sentences
 
+
 def ttr(text):
     return len(set(text)) / len(text) if text else 0.0
 
@@ -63,11 +64,9 @@ def top_k_ratio(text, k):
 def compute_statistical_features(text, text_punct, mattr_window=100):
     features = {}
 
-    # (1) độ dài - lấy log để phân bố bớt lệch
     features["n_chars"] = math.log1p(len(text))
     features["n_unique_chars"] = math.log1p(len(set(text)))
 
-    # (2) độ phong phú từ vựng
     features["ttr"] = ttr(text)
     features["root_ttr"] = root_ttr(text)
     features["herdan_c"] = herdan_c(text)
@@ -76,23 +75,19 @@ def compute_statistical_features(text, text_punct, mattr_window=100):
     features["dis_legomena_ratio"] = hapax_ratio(text, 2)
     features["yule_k"] = yule_k(text)
 
-    # (3) entropy
     bigrams = get_bigrams(text)
     entropy_uni = shannon_entropy(list(text))
     entropy_bi = shannon_entropy(bigrams)
     features["entropy_unigram"] = entropy_uni
     features["entropy_bigram"] = entropy_bi
-    # tỉ số thấp nghĩa là văn bản dùng nhiều cụm cố định
     features["entropy_ratio"] = entropy_bi / entropy_uni if entropy_uni else 0.0
     features["bigram_repeat_rate"] = (
         1 - len(set(bigrams)) / len(bigrams) if bigrams else 0.0
     )
 
-    # (4) độ tập trung ký tự
     for k in (1, 5, 10, 20):
         features[f"top{k}_char_ratio"] = top_k_ratio(text, k)
 
-    # (5) cấu trúc câu và dấu câu (tính trên bản còn giữ dấu câu)
     sentences = split_sentences(text_punct)
     lengths = [len(s) for s in sentences]
     features["n_sentences"] = len(sentences)

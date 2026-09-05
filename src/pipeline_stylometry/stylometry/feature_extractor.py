@@ -87,7 +87,6 @@ class StylometryFeatureExtractor:
         X_dense, names_dense, sizes = self._dense_features(df)
         if X_dense is not None:
             if self.scale_dense:
-                # chuẩn hóa vì TTR (~0.6) và số câu (~20) lệch thang đo rất xa nhau
                 self.scaler = StandardScaler()
                 X_dense = self.scaler.fit_transform(X_dense)
             X_dense = self._rescale_dense(X_dense)
@@ -130,6 +129,7 @@ class StylometryFeatureExtractor:
         import joblib
         return joblib.load(path)
 
+
 def rescale_blocks(X, blocks, factor, skip=("char",)):
     scale = np.ones(X.shape[1], dtype=np.float32)
     for name, sl in blocks.items():
@@ -137,22 +137,22 @@ def rescale_blocks(X, blocks, factor, skip=("char",)):
             scale[sl] = factor
     return (X @ sparse.diags(scale)).tocsr().astype(np.float32)
 
+
 def build_feature_matrix(train_path, test_path, output_dir=None, min_chars=50, **kwargs):
-    print("--- Bước 1: Nạp và tiền xử lý dữ liệu ---")
-    print("[TRAIN]")
+    print("Nạp và tiền xử lý dữ liệu train")
     df_train = preprocess_chunks(load_chunks(train_path), min_chars)
-    print("\n[TEST]")
+    print("Nạp và tiền xử lý dữ liệu test")
     df_test = preprocess_chunks(load_chunks(test_path), min_chars)
 
-    print("\n--- Bước 2: Trích xuất đặc trưng (fit trên train) ---")
+    print("Trích xuất đặc trưng (fit trên train)")
     extractor = StylometryFeatureExtractor(**kwargs)
     X_train = extractor.fit_transform(df_train)
     X_test = extractor.transform(df_test)
 
-    print(f"X_train: {X_train.shape[0]:,} mẫu x {X_train.shape[1]:,} đặc trưng")
-    print(f"X_test : {X_test.shape[0]:,} mẫu x {X_test.shape[1]:,} đặc trưng")
+    print(f"X_train: {X_train.shape[0]} mẫu, {X_train.shape[1]} đặc trưng")
+    print(f"X_test: {X_test.shape[0]} mẫu, {X_test.shape[1]} đặc trưng")
     for name, size in extractor.summary().items():
-        print(f"  khối {name:<5}: {size:,} chiều")
+        print(f"  khối {name}: {size} chiều")
 
     result = {
         "extractor": extractor,
@@ -162,7 +162,6 @@ def build_feature_matrix(train_path, test_path, output_dir=None, min_chars=50, *
     }
 
     if output_dir:
-        print("\n--- Bước 3: Lưu kết quả ---")
         out = Path(output_dir)
         out.mkdir(parents=True, exist_ok=True)
 
