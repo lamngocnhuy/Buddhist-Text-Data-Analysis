@@ -34,35 +34,21 @@ def get_word_list(include_formula=True):
 
 
 def count_function_words(text, words):
-    counts = {}
-    remaining = text
-    for word in sorted(words, key=len, reverse=True):
-        n = remaining.count(word)
-        counts[word] = n
-        if n and len(word) > 1:
-            remaining = remaining.replace(word, "\x00" * len(word))
-    return counts
+    return {word: text.count(word) for word in words}
 
 
-def extract_function_word_features(texts, include_formula=True, add_group_totals=True):
-    words, groups = get_word_list(include_formula=include_formula)
+def extract_function_word_features(texts, include_formula=True):
+    words, groups = get_word_list(include_formula)
+    groups = np.array(groups)
 
     X = np.zeros((len(texts), len(words)), dtype=np.float32)
     for i, text in enumerate(texts):
         counts = count_function_words(text, words)
         length = max(len(text), 1)
-        for j, w in enumerate(words):
-            X[i, j] = counts[w] / length * 1000
+        X[i] = [counts[w] / length * 1000 for w in words]
 
-    names = ["fw::" + w for w in words]
+    unique_groups = list(dict.fromkeys(groups))
+    totals = np.column_stack([X[:, groups == g].sum(axis=1) for g in unique_groups])
 
-    if add_group_totals:
-        groups_arr = np.array(groups)
-        unique_groups = list(dict.fromkeys(groups))
-        totals = np.zeros((len(texts), len(unique_groups)), dtype=np.float32)
-        for j, g in enumerate(unique_groups):
-            totals[:, j] = X[:, groups_arr == g].sum(axis=1)
-        X = np.hstack([X, totals])
-        names += ["fw_group::" + g for g in unique_groups]
-
-    return X, names
+    names = ["fw::" + w for w in words] + ["fw_group::" + g for g in unique_groups]
+    return np.hstack([X, totals]).astype(np.float32), names

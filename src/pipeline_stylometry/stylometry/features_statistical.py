@@ -1,7 +1,14 @@
 import math
 from collections import Counter
 import numpy as np
+
 from .preprocess import PUNCTUATION, split_sentences
+
+PUNCT_FEATURES = [
+    "n_sentences", "sent_len_mean", "sent_len_std", "sent_len_max",
+    "punct_ratio", "punct_comma_ratio", "punct_period_ratio",
+    "punct_enum_ratio", "punct_semicolon_ratio", "punct_question_ratio",
+]
 
 
 def ttr(text):
@@ -51,65 +58,62 @@ def shannon_entropy(items):
     return -sum((c / total) * math.log2(c / total) for c in counts.values())
 
 
-def get_bigrams(text):
-    return [text[i:i + 2] for i in range(len(text) - 1)]
-
-
 def top_k_ratio(text, k):
     if not text:
         return 0.0
     return sum(c for _, c in Counter(text).most_common(k)) / len(text)
 
 
-def compute_statistical_features(text, text_punct, mattr_window=100):
-    features = {}
-
-    features["n_chars"] = math.log1p(len(text))
-    features["n_unique_chars"] = math.log1p(len(set(text)))
-
-    features["ttr"] = ttr(text)
-    features["root_ttr"] = root_ttr(text)
-    features["herdan_c"] = herdan_c(text)
-    features["mattr"] = mattr(text, mattr_window)
-    features["hapax_ratio"] = hapax_ratio(text, 1)
-    features["dis_legomena_ratio"] = hapax_ratio(text, 2)
-    features["yule_k"] = yule_k(text)
-
-    bigrams = get_bigrams(text)
-    entropy_uni = shannon_entropy(list(text))
-    entropy_bi = shannon_entropy(bigrams)
-    features["entropy_unigram"] = entropy_uni
-    features["entropy_bigram"] = entropy_bi
-    features["entropy_ratio"] = entropy_bi / entropy_uni if entropy_uni else 0.0
-    features["bigram_repeat_rate"] = (
-        1 - len(set(bigrams)) / len(bigrams) if bigrams else 0.0
-    )
-
-    for k in (1, 5, 10, 20):
-        features[f"top{k}_char_ratio"] = top_k_ratio(text, k)
-
-    sentences = split_sentences(text_punct)
-    lengths = [len(s) for s in sentences]
-    features["n_sentences"] = len(sentences)
-    features["sent_len_mean"] = float(np.mean(lengths)) if lengths else 0.0
-    features["sent_len_std"] = float(np.std(lengths)) if len(lengths) > 1 else 0.0
-    features["sent_len_max"] = float(max(lengths)) if lengths else 0.0
-
+def _punct_features(text_punct):
+    lengths = [len(s) for s in split_sentences(text_punct)]
     m = max(len(text_punct), 1)
-    features["punct_ratio"] = sum(1 for ch in text_punct if ch in PUNCTUATION) / m
+
+    features = {
+        "n_sentences": len(lengths),
+        "sent_len_mean": float(np.mean(lengths)) if lengths else 0.0,
+        "sent_len_std": float(np.std(lengths)) if len(lengths) > 1 else 0.0,
+        "sent_len_max": float(max(lengths)) if lengths else 0.0,
+        "punct_ratio": sum(1 for ch in text_punct if ch in PUNCTUATION) / m,
+    }
     for name, ch in [("comma", "，"), ("period", "。"), ("enum", "、"), ("semicolon", "；"), ("question", "？")]:
         features[f"punct_{name}_ratio"] = text_punct.count(ch) / m
-
     return features
 
 
-def extract_statistical_features(texts, texts_punct, mattr_window=100):
-    if len(texts) == 0:
-        raise ValueError("Danh sách văn bản rỗng, không trích được đặc trưng thống kê.")
+def compute_statistical_features(text, text_punct, mattr_window=100, include_punct=False):
+    bigrams = [text[i:i + 2] for i in range(len(text) - 1)]
+    entropy_uni = shannon_entropy(list(text))
+    entropy_bi = shannon_entropy(bigrams)
 
-    rows = [compute_statistical_features(t, p, mattr_window)
-            for t, p in zip(texts, texts_punct)]
-    names = list(rows[0].keys())
-    X = np.array([[row[name] for name in names] for row in rows], dtype=np.float32)
+    features = {
+        "n_chars": math.log1p(len(text)),
+        "n_unique_chars": math.log1p(len(set(text))),
+        "ttr": ttr(text),
+        "root_ttr": root_ttr(text),
+        "herdan_c": herdan_c(text),
+        "mattr": mattr(text, mattr_window),
+        "hapax_ratio": hapax_ratio(text, 1),
+        "dis_legomena_ratio": hapax_ratio(text, 2),
+        "yule_k": yule_k(text),
+        "entropy_unigram": entropy_uni,
+        "entropy_bigram": entropy_bi,
+        "entropy_ratio": entropy_bi / entropy_uni if entropy_uni else 0.0,
+        "bigram_repeat_rate": 1 - len(set(bigrams)) / len(bigrams) if bigrams else 0.0,
+    }
+    for k in (1, 5, 10, 20):
+        features[f"top{k}_char_ratio"] = top_k_ratio(text, k)
+
+    if include_punct:
+        features.update(_punct_features(text_punct))
+    return features
+
+
+def extract_statistical_features(texts, texts_punct, mattr_window=100, include_punct=False):
+    if len(texts) == 0:
+        raise ValueError("Danh sách văn bản rỗng.")
+
+    rows = [compute_statistical_features(t, p, mattr_window, include_punct) for t, p in zip(texts, texts_punct)]
+    names = list(rows[0])
+    X = np.array([[row[n] for n in names] for row in rows], dtype=np.float32)
     X = np.nan_to_num(X, nan=0.0, posinf=0.0, neginf=0.0)
-    return X, ["stat::" + name for name in names]
+    return X, ["stat::" + n for n in names]

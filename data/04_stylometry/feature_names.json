@@ -5162,15 +5162,5 @@
   "stat::top1_char_ratio",
   "stat::top5_char_ratio",
   "stat::top10_char_ratio",
-  "stat::top20_char_ratio",
-  "stat::n_sentences",
-  "stat::sent_len_mean",
-  "stat::sent_len_std",
-  "stat::sent_len_max",
-  "stat::punct_ratio",
-  "stat::punct_comma_ratio",
-  "stat::punct_period_ratio",
-  "stat::punct_enum_ratio",
-  "stat::punct_semicolon_ratio",
-  "stat::punct_question_ratio"
+  "stat::top20_char_ratio"
 ]

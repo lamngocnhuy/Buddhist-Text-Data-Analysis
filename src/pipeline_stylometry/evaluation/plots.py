@@ -1,0 +1,72 @@
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.decomposition import TruncatedSVD
+from sklearn.metrics import confusion_matrix
+
+from .validate_features import column_stats
+
+
+def _save(fig, save_path):
+    if save_path:
+        from pathlib import Path
+        Path(save_path).parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(save_path, dpi=150, bbox_inches="tight")
+    return fig
+
+
+def plot_confusion_matrix(y_true, y_pred, title="Ma trận nhầm lẫn", save_path=None):
+    labels = sorted(set(y_true) | set(y_pred))
+    cm = confusion_matrix(y_true, y_pred, labels=labels)
+
+    fig, ax = plt.subplots(figsize=(6, 5))
+    ax.imshow(cm, cmap="Blues")
+    ax.set_xticks(range(len(labels)))
+    ax.set_xticklabels(labels, rotation=40, ha="right", fontsize=8)
+    ax.set_yticks(range(len(labels)))
+    ax.set_yticklabels(labels, fontsize=8)
+    for i in range(len(labels)):
+        for j in range(len(labels)):
+            ax.text(j, i, cm[i, j], ha="center", va="center",
+                    color="white" if cm[i, j] > cm.max() / 2 else "black")
+    ax.set_xlabel("Dự đoán")
+    ax.set_ylabel("Thực tế")
+    ax.set_title(title)
+    fig.tight_layout()
+    return _save(fig, save_path)
+
+
+def plot_features(X, y, blocks=None, save_path=None):
+    _, var, nonzero = column_stats(X)
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9))
+
+    labels, counts = np.unique(y, return_counts=True)
+    order = np.argsort(counts)[::-1]
+    axes[0, 0].bar(range(len(labels)), counts[order], color="steelblue")
+    axes[0, 0].set_xticks(range(len(labels)))
+    axes[0, 0].set_xticklabels(labels[order], rotation=30, ha="right", fontsize=8)
+    axes[0, 0].set_title("Số chunk theo dịch giả")
+
+    axes[0, 1].hist(np.log10(var[var > 0]), bins=50, color="darkorange")
+    axes[0, 1].set_title(f"log10(phương sai) - {(var == 0).sum()} cột hằng số")
+
+    if blocks:
+        names = list(blocks)
+        values = [1 - nonzero[blocks[b]].mean() for b in names]
+        axes[1, 0].bar(names, values, color="seagreen")
+        axes[1, 0].set_ylim(0, 1.1)
+        for i, v in enumerate(values):
+            axes[1, 0].text(i, v, f"{v:.1%}", ha="center", va="bottom", fontsize=9)
+        axes[1, 0].set_title("Độ thưa theo khối")
+    else:
+        axes[1, 0].hist(nonzero, bins=50, color="seagreen")
+        axes[1, 0].set_title("Tỉ lệ giá trị khác 0")
+
+    coords = TruncatedSVD(n_components=2, random_state=42).fit_transform(X)
+    for label in np.unique(y):
+        mask = np.asarray(y) == label
+        axes[1, 1].scatter(coords[mask, 0], coords[mask, 1], s=6, alpha=0.5, label=label)
+    axes[1, 1].legend(fontsize=7, markerscale=2)
+    axes[1, 1].set_title("Chiếu 2 chiều bằng TruncatedSVD")
+
+    fig.tight_layout()
+    return _save(fig, save_path)
