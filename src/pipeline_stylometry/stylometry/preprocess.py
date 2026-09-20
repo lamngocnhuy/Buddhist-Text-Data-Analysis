@@ -4,37 +4,28 @@ import unicodedata
 
 import pandas as pd
 
-CJK_RANGES = "\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff"
+CJK = "\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff"
+RE_NOT_CJK = re.compile(f"[^{CJK}]")
+RE_NOTE = re.compile(r"【[^】]*】|〔[^〕]*〕|\[[^\]]*\]")
 
-PUNCTUATION = "，。、；：？！「」『』（）〔〕【】《》〈〉…—·,.;:?!\"'()[]"
-
-PUNCT_MAP = str.maketrans({
-    ",": "，", ";": "；", ":": "：", "?": "？", "!": "！", "(": "（", ")": "）",
-})
-
-RE_NOT_CJK = re.compile(f"[^{CJK_RANGES}]")
-RE_BRACKET = re.compile(r"【[^】]*】|〔[^〕]*〕|\[[^\]]*\]")
-RE_NOISE = re.compile(r"[A-Za-z0-9〓▆■□※ ]+")
-RE_SPACE = re.compile(r"\s+")
-RE_SENTENCE = re.compile(r"[。！？；]+")
-
-
-def normalize_text(text):
-    if not isinstance(text, str):
-        return ""
-    text = unicodedata.normalize("NFKC", text)
-    text = text.translate(PUNCT_MAP)
-    text = RE_BRACKET.sub("", text)
-    text = RE_NOISE.sub("", text)
-    return RE_SPACE.sub("", text)
+OPENING = ("如是我聞", "聞如是", "我聞如是")
+CLOSING = ("歡喜奉行", "信受奉行", "作禮而去", "歡喜而去")
 
 
 def clean_text(text):
-    return RE_NOT_CJK.sub("", normalize_text(text))
+    if not isinstance(text, str):
+        return ""
+    text = unicodedata.normalize("NFKC", text)
+    text = RE_NOTE.sub("", text)
+    return RE_NOT_CJK.sub("", text)
 
 
-def split_sentences(text):
-    return [s for s in RE_SENTENCE.split(text) if s]
+def find_formula(text):
+    if any(f in text for f in OPENING):
+        return "mở kinh"
+    if any(f in text for f in CLOSING):
+        return "kết kinh"
+    return "giữa kinh"
 
 
 def load_chunks(path):
@@ -44,46 +35,47 @@ def load_chunks(path):
         data = [data]
 
     rows = []
-    seen = set()
     for entry in data:
-        folder = entry.get("folder", "UNKNOWN")
-        if folder in seen:
-            raise ValueError(f"Folder {folder} xuất hiện nhiều lần trong {path}")
-        seen.add(folder)
-
-        for chunk in entry.get("chunks", []):
+        chunks = entry.get("chunks", [entry])
+        for chunk in chunks:
             meta = chunk.get("metadata", {})
             rows.append({
-                "folder": folder,
-                "translator": meta.get("translator") or entry.get("translator") or "UNKNOWN",
+                "folder": entry.get("folder", "UNKNOWN"),
+                "translator": entry.get("translator") or meta.get("translator") or "UNKNOWN",
                 "topic_group": entry.get("topic_group", "UNKNOWN"),
-                "topic_primary": entry.get("topic_primary", "UNKNOWN"),
                 "attribution_status": entry.get("attribution_status", "UNKNOWN"),
-                "chunk_size": meta.get("chunk_size"),
-                "overlap_ratio": meta.get("overlap_ratio"),
                 "text_raw": chunk.get("content", ""),
             })
 
     df = pd.DataFrame(rows)
     if df.empty:
         raise ValueError(f"Không đọc được chunk nào từ {path}")
-
     df["chunk_id"] = df["folder"] + "_" + df.groupby("folder").cumcount().astype(str).str.zfill(4)
-    return df[["chunk_id", "folder", "translator", "topic_group", "topic_primary", "attribution_status", "chunk_size", "overlap_ratio", "text_raw"]]
+    return df
 
 
-def preprocess_chunks(df, min_chars=50):
+def preprocess_chunks(df, min_chars=300):
     df = df.copy()
-    df["text_punct"] = df["text_raw"].apply(normalize_text)
-    df["text_clean"] = df["text_punct"].apply(lambda t: RE_NOT_CJK.sub("", t))
+    df["text_clean"] = df["text_raw"].apply(clean_text)
     df["n_chars"] = df["text_clean"].str.len()
-    return df[df["n_chars"] >= min_chars].reset_index(drop=True)
+    df["formula"] = df["text_clean"].apply(find_formula)
+    df = df[df["n_chars"] >= min_chars]
+    return df.drop(columns="text_raw").reset_index(drop=True)
+
+
+def drop_folders(df, folders):
+    return df[~df["folder"].isin(set(folders))].reset_index(drop=True)
+
+
+def keep_folders(df, folders):
+    return df[df["folder"].isin(set(folders))].reset_index(drop=True)
 
 
 def summarize_chunks(df):
-    return {
-        "số chunk": len(df),
-        "độ dài trung bình": round(df["n_chars"].mean(), 1),
-        "số tác phẩm": df["folder"].nunique(),
-        "số dịch giả": df["translator"].nunique(),
-    }
+    return df.groupby("translator").agg(**{
+        "số tác phẩm": ("folder", "nunique"),
+        "số chunk": ("folder", "size"),
+        "độ dài TB": ("n_chars", "mean"),
+        "chunk mở kinh": ("formula", lambda s: (s == "mở kinh").sum()),
+        "chunk kết kinh": ("formula", lambda s: (s == "kết kinh").sum()),
+    }).round(1)

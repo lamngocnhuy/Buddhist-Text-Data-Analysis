@@ -13,6 +13,7 @@ OUTPUT_TRAIN = CHUNKS_DIR / "train.json"
 OUTPUT_VAL = CHUNKS_DIR / "val.json"
 OUTPUT_TEST = CHUNKS_DIR / "test.json"
 OUTPUT_SPLIT_INFO = CHUNKS_DIR / "split_folders.csv"
+OUTPUT_BALANCE_TRAIN = CHUNKS_DIR / "balanced_train.json"
 
 EMB = {
     "model_name": "ethanyt/guwenbert-base",
@@ -20,24 +21,35 @@ EMB = {
     "default_idf": 1.0,
 }
 
-
 STYLOMETRY_DIR = ROOT / "data" / "04_stylometry"
+TACL_DIR = ROOT / "data" / "05_tacl"
+TACL_DIFF_DIR = TACL_DIR / "diff"
+TACL_MARKERS = TACL_DIR / "tacl_markers.csv"
 FIGURES_DIR = ROOT / "outputs" / "figures"
-
-STYLOMETRY = {
-    "min_chars": 50,
-    "ngram_range": (1, 3),
-    "max_features": 5000,
-    "min_df": 3,
-    "max_df": 0.95,
-    "include_formula": True,
-    "mattr_window": 100,
-    "include_punct": False,
-    "dense_weight": 0.125,
-}
-
 CHECKPOINTS_DIR = ROOT / "outputs" / "checkpoints"
 PREDICTIONS_DIR = ROOT / "outputs" / "predictions"
+
+STYLOMETRY = {
+    "min_chars": 300,
+    "ngram_range": (1, 3),
+    "max_features": 5000,
+    "min_work_ratio": 0.1,
+    "fw_top_k": 60,
+    "stat_len": 300,
+    "mattr_window": 100,
+    "dense_weight": 0.125,
+    "tacl_weight": 0.5,
+}
+
+TACL = {
+    "min_works": 3,
+    "max_per_translator": 300,
+}
+
+MAIN_BLOCKS = ("char", "fw", "stat")
+
+CONTROL_FOLDERS = ("T1628", "T1629")
+PAIR = ("Xuanzang", "Yijing")
 
 CLASSIFIER = {
     "C": 1.0,
@@ -49,3 +61,13 @@ CLASSIFIER = {
 }
 
 C_VALUES = (0.1, 0.3, 1.0, 3.0, 10.0)
+
+MODELS = {
+    "svm": {"C": 10.0},
+    "lr": {"C": 100.0},
+    "rf": {"n_estimators": 300},
+    "xgb": {"n_estimators": 100, "max_depth": 4, "learning_rate": 0.2},
+}
+
+PARALLEL_MIN_COVER = 0.3
+COMPARE_DIR = ROOT / "outputs" / "comparison"

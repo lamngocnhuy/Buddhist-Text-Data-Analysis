@@ -6,116 +6,124 @@ import numpy as np
 from scipy import sparse
 from sklearn.preprocessing import StandardScaler, normalize
 
-from .preprocess import load_chunks, preprocess_chunks
-from .features_char_ngram import build_char_ngram_vectorizer, get_char_feature_names
-from .features_function_words import extract_function_word_features
+from .preprocess import load_chunks, preprocess_chunks, drop_folders, keep_folders
+from .features_char_ngram import select_char_ngrams, build_char_ngram_vectorizer, get_char_feature_names
+from .features_function_words import select_function_words, extract_function_word_features
 from .features_statistical import extract_statistical_features
+from .features_tacl import build_marker_vectorizer, marker_features
 
-META_COLS = ["chunk_id", "folder", "translator", "n_chars", "topic_group", "attribution_status"]
+META_COLS = ["chunk_id", "folder", "translator", "n_chars", "formula", "topic_group", "attribution_status"]
 
-
-class StylometryFeatureExtractor:
-    def __init__(self, ngram_range=(1, 3), max_features=5000, min_df=3, max_df=0.95, include_formula=True, mattr_window=100, include_punct=False, dense_weight=0.125):
-        self.ngram_range = ngram_range
-        self.max_features = max_features
-        self.min_df = min_df
-        self.max_df = max_df
-        self.include_formula = include_formula
-        self.mattr_window = mattr_window
-        self.include_punct = include_punct
-        self.dense_weight = dense_weight
-
-        self.vectorizer = None
-        self.scaler_fw = None
-        self.scaler_stat = None
-        self.feature_names = []
-        self.blocks = {}
-
-    def _dense(self, df):
-        X_fw, names_fw = extract_function_word_features(df["text_clean"].tolist(), self.include_formula)
-        X_stat, names_stat = extract_statistical_features(df["text_clean"].tolist(), df["text_punct"].tolist(), self.mattr_window, self.include_punct)
-        return X_fw, names_fw, X_stat, names_stat
-
-    def _scale(self, X, scaler):
-        return normalize(scaler.transform(X)) * self.dense_weight
-
-    def _assemble(self, parts, names_list):
-        blocks, offset = {}, 0
-        for name, part in zip(["char", "fw", "stat"], parts):
-            blocks[name] = slice(offset, offset + part.shape[1])
-            offset += part.shape[1]
-        X = sparse.hstack(parts, format="csr").astype(np.float32)
-        return X, sum(names_list, []), blocks
-
-    def fit_transform(self, df):
-        self.vectorizer = build_char_ngram_vectorizer(self.ngram_range, self.max_features, self.min_df, self.max_df)
-        X_char = self.vectorizer.fit_transform(df["text_clean"])
-        names_char = get_char_feature_names(self.vectorizer)
-
-        X_fw, names_fw, X_stat, names_stat = self._dense(df)
-        self.scaler_fw = StandardScaler().fit(X_fw)
-        self.scaler_stat = StandardScaler().fit(X_stat)
-
-        parts = [X_char, sparse.csr_matrix(self._scale(X_fw, self.scaler_fw)), sparse.csr_matrix(self._scale(X_stat, self.scaler_stat))]
-        X, self.feature_names, self.blocks = self._assemble(
-            parts, [names_char, names_fw, names_stat])
-        return X
-
-    def transform(self, df):
-        if self.vectorizer is None:
-            raise RuntimeError("Chưa fit extractor.")
-
-        X_char = self.vectorizer.transform(df["text_clean"])
-        names_char = get_char_feature_names(self.vectorizer)
-        X_fw, names_fw, X_stat, names_stat = self._dense(df)
-
-        parts = [X_char, sparse.csr_matrix(self._scale(X_fw, self.scaler_fw)), sparse.csr_matrix(self._scale(X_stat, self.scaler_stat))]
-        X, _, _ = self._assemble(parts, [names_char, names_fw, names_stat])
-        return X
-
-    def summary(self):
-        return {name: sl.stop - sl.start for name, sl in self.blocks.items()}
-
-    def config(self):
-        return {k: getattr(self, k) for k in ["ngram_range", "max_features", "min_df", "max_df", "include_formula", "mattr_window", "include_punct", "dense_weight"]}
+DEFAULT_PARAMS = {
+    "ngram_range": (1, 3),
+    "max_features": 5000,
+    "min_work_ratio": 0.1,
+    "fw_top_k": 40,
+    "stat_len": 300,
+    "mattr_window": 100,
+    "dense_weight": 0.125,
+    "tacl_weight": 0.5,
+}
 
 
-def save_stylometry(out_dir, extractor, X_train, df_train, X_test, df_test, min_chars):
+def fit_features(df, markers=None, **params):
+    p = {**DEFAULT_PARAMS, **params}
+    texts = df["text_clean"].tolist()
+    state = {"params": p}
+
+    vocab, state["char_min_works"] = select_char_ngrams(texts, df["folder"], p["ngram_range"], p["min_work_ratio"], p["max_features"])
+    state["char_vectorizer"] = build_char_ngram_vectorizer(vocab, p["ngram_range"]).fit(texts)
+
+    state["fw_table"], state["fw_words"] = select_function_words(texts, df["folder"], df["translator"], p["fw_top_k"])
+    X_fw, _ = extract_function_word_features(texts, state["fw_words"])
+    state["fw_scaler"] = StandardScaler().fit(X_fw)
+
+    X_stat, _ = extract_statistical_features(texts, p["stat_len"], p["mattr_window"])
+    state["stat_scaler"] = StandardScaler().fit(X_stat)
+
+    if markers is not None and len(markers):
+        state["markers"] = markers
+        state["marker_vectorizer"] = build_marker_vectorizer(markers)
+        _, X_density, _, _ = marker_features(texts, state["marker_vectorizer"], markers)
+        state["density_scaler"] = StandardScaler().fit(X_density)
+    return state
+
+
+def transform_features(df, state):
+    p = state["params"]
+    texts = df["text_clean"].tolist()
+    parts, names, blocks = [], [], {}
+
+    def add(block, X, cols):
+        start = sum(part.shape[1] for part in parts)
+        parts.append(sparse.csr_matrix(X))
+        names.extend(cols)
+        blocks[block] = slice(start, start + len(cols))
+
+    add("char", state["char_vectorizer"].transform(texts), get_char_feature_names(state["char_vectorizer"]))
+
+    X_fw, fw_names = extract_function_word_features(texts, state["fw_words"])
+    add("fw", normalize(state["fw_scaler"].transform(X_fw)) * p["dense_weight"], fw_names)
+
+    X_stat, stat_names = extract_statistical_features(texts, p["stat_len"], p["mattr_window"])
+    add("stat", normalize(state["stat_scaler"].transform(X_stat)) * p["dense_weight"], stat_names)
+
+    if "markers" in state:
+        X_marker, X_density, marker_names, density_names = marker_features(texts, state["marker_vectorizer"], state["markers"])
+        add("tacl", normalize(X_marker) * p["tacl_weight"], marker_names)
+        add("tacl_density", normalize(state["density_scaler"].transform(X_density)) * p["dense_weight"], density_names)
+
+    X = sparse.hstack(parts, format="csr").astype(np.float32)
+    return X, names, blocks
+
+
+def block_sizes(blocks):
+    return {name: sl.stop - sl.start for name, sl in blocks.items()}
+
+
+def save_stylometry(out_dir, state, data):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    sparse.save_npz(out / "X_train.npz", X_train)
-    sparse.save_npz(out / "X_test.npz", X_test)
-    df_train[META_COLS].to_csv(out / "meta_train.csv", index=False, encoding="utf-8-sig")
-    df_test[META_COLS].to_csv(out / "meta_test.csv", index=False, encoding="utf-8-sig")
+    for split in ("train", "val", "test", "control"):
+        if data.get(f"X_{split}") is not None:
+            sparse.save_npz(out / f"X_{split}.npz", data[f"X_{split}"])
+            data[f"df_{split}"][META_COLS].to_csv(out / f"meta_{split}.csv", index=False, encoding="utf-8-sig")
 
     with open(out / "feature_names.json", "w", encoding="utf-8") as f:
-        json.dump(extractor.feature_names, f, ensure_ascii=False, indent=2)
+        json.dump(data["feature_names"], f, ensure_ascii=False, indent=2)
 
-    config = extractor.config()
-    config["min_chars"] = min_chars
-    config["blocks"] = extractor.summary()
+    config = {k: list(v) if isinstance(v, tuple) else v for k, v in state["params"].items()}
+    config["blocks"] = block_sizes(data["blocks"])
+    config["fw_words"] = state["fw_words"]
     with open(out / "config.json", "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
 
-    joblib.dump(extractor, out / "extractor.joblib")
+    joblib.dump(state, out / "extractor.joblib")
     return out
 
 
-def build_feature_matrix(train_path, test_path, output_dir=None, min_chars=50, **kwargs):
-    df_train = preprocess_chunks(load_chunks(train_path), min_chars)
-    df_test = preprocess_chunks(load_chunks(test_path), min_chars)
+def build_feature_matrix(train_path, test_path, val_path=None, control_path=None, markers=None,
+                         exclude_folders=(), control_folders=(), output_dir=None, min_chars=300, **params):
+    skip = set(exclude_folders) | set(control_folders)
+    dfs = {"train": train_path, "test": test_path, "val": val_path}
+    dfs = {k: drop_folders(preprocess_chunks(load_chunks(v), min_chars), skip) for k, v in dfs.items() if v}
 
-    extractor = StylometryFeatureExtractor(**kwargs)
-    X_train = extractor.fit_transform(df_train)
-    X_test = extractor.transform(df_test)
+    if control_path and control_folders:
+        dfs["control"] = keep_folders(preprocess_chunks(load_chunks(control_path), min_chars), control_folders)
+
+    state = fit_features(dfs["train"], markers, **params)
+
+    data = {}
+    for split, df in dfs.items():
+        X, names, blocks = transform_features(df, state)
+        data[f"X_{split}"] = X
+        data[f"y_{split}"] = df["translator"].to_numpy()
+        data[f"df_{split}"] = df
+    data["feature_names"] = names
+    data["blocks"] = blocks
+    data["state"] = state
 
     if output_dir:
-        save_stylometry(output_dir, extractor, X_train, df_train, X_test, df_test, min_chars)
-
-    return {
-        "extractor": extractor,
-        "X_train": X_train, "y_train": df_train["translator"].to_numpy(), "df_train": df_train,
-        "X_test": X_test, "y_test": df_test["translator"].to_numpy(), "df_test": df_test,
-        "feature_names": extractor.feature_names,
-    }
+        save_stylometry(output_dir, state, data)
+    return data

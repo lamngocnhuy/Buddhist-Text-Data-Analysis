@@ -1,5 +1,8 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.cluster.hierarchy import dendrogram, linkage
 from sklearn.decomposition import TruncatedSVD
 from sklearn.metrics import confusion_matrix
 
@@ -8,17 +11,18 @@ from .validate_features import column_stats
 
 def _save(fig, save_path):
     if save_path:
-        from pathlib import Path
         Path(save_path).parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_path, dpi=150, bbox_inches="tight")
     return fig
 
 
-def plot_confusion_matrix(y_true, y_pred, title="Ma trận nhầm lẫn", save_path=None):
+def plot_confusion_matrix(y_true, y_pred, title="Ma trận nhầm lẫn", save_path=None, ax=None):
     labels = sorted(set(y_true) | set(y_pred))
     cm = confusion_matrix(y_true, y_pred, labels=labels)
 
-    fig, ax = plt.subplots(figsize=(6, 5))
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(6, 5))
+    fig = ax.figure
     ax.imshow(cm, cmap="Blues")
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels, rotation=40, ha="right", fontsize=8)
@@ -31,7 +35,6 @@ def plot_confusion_matrix(y_true, y_pred, title="Ma trận nhầm lẫn", save_p
     ax.set_xlabel("Dự đoán")
     ax.set_ylabel("Thực tế")
     ax.set_title(title)
-    fig.tight_layout()
     return _save(fig, save_path)
 
 
@@ -68,5 +71,34 @@ def plot_features(X, y, blocks=None, save_path=None):
     axes[1, 1].legend(fontsize=7, markerscale=2)
     axes[1, 1].set_title("Chiếu 2 chiều bằng TruncatedSVD")
 
+    fig.tight_layout()
+    return _save(fig, save_path)
+
+
+def plot_work_dendrogram(X, df, save_path=None):
+    folders = np.asarray(df["folder"])
+    works = list(dict.fromkeys(folders.tolist()))
+    V = np.vstack([np.asarray(X[folders == w].mean(axis=0)).ravel() for w in works])
+    labels = [f"{w} | {df.loc[folders == w, 'translator'].iloc[0]}" for w in works]
+
+    Z = linkage(V, method="average", metric="cosine")
+    fig, ax = plt.subplots(figsize=(8, max(6, len(works) * 0.12)))
+    dendrogram(Z, labels=labels, orientation="left", ax=ax, leaf_font_size=6)
+    ax.set_title("Phân cụm average-linkage ở cấp tác phẩm")
+    fig.tight_layout()
+    return _save(fig, save_path)
+
+
+def plot_curve(table, x, y="macro-F1", hue=None, title="", save_path=None):
+    fig, ax = plt.subplots(figsize=(7, 4))
+    groups = table.groupby(hue) if hue else [("", table)]
+    for name, g in groups:
+        ax.plot(g[x], g[y], marker="o", label=name)
+    if hue:
+        ax.legend()
+    ax.set_xlabel(x)
+    ax.set_ylabel(y)
+    ax.set_title(title)
+    ax.grid(alpha=0.3)
     fig.tight_layout()
     return _save(fig, save_path)
