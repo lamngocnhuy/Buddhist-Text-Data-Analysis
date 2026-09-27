@@ -48,7 +48,7 @@ TACL = {
 
 MAIN_BLOCKS = ("char", "fw", "stat")
 
-CONTROL_FOLDERS = ("T1628", "T1629")
+CONTROL_FOLDERS = ("T1628", "T1629", "T0334", "T0335")
 PAIR = ("Xuanzang", "Yijing")
 
 CLASSIFIER = {
