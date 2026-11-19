@@ -44,6 +44,28 @@ def get_valid_cb_files(mapping_df: pd.DataFrame):
     print(f"CB.txt khớp với valid folders: {len(valid_cb_files)}")
 
     return valid_cb_files
+import shutil
+
+
+def copy_valid_cb_files(cb_files):
+    """
+    Copy các CB.txt hợp lệ sang thư mục core_documents
+    trước khi thực hiện chunking.
+
+    Giữ nguyên cấu trúc folder theo t_id:
+        RAW_DIR/T0001/CB.txt
+        ->
+        CORE_DOCUMENTS_DIR/T0001/CB.txt
+    """
+
+
+    copied = 0
+    for src_path in cb_files:
+        relative_path = src_path.relative_to(RAW_DIR)
+        dst_path = Path("D:/project_git/Buddhist-Text-Data-Analysis/data/02_catalogue/filtered") / relative_path
+        dst_path.parent.mkdir(parents=True ,exist_ok=True)
+        shutil.copy2(src_path,dst_path)
+        copied += 1
 
 def sliding_window_chunks(text, chunk_size, overlap_ratio):
     overlap = int(chunk_size * overlap_ratio)
@@ -147,6 +169,6 @@ def merge_all_chunks(mapping_df: pd.DataFrame = None):
 if __name__ == "__main__":
     mapping_df = load_mapping(MAPPING_CSV)
     cb_files = get_valid_cb_files(mapping_df) 
-
-    process_all_cb_files(cb_files, mapping_df)
-    merge_all_chunks(mapping_df)
+    copy_valid_cb_files(cb_files)
+    # process_all_cb_files(cb_files, mapping_df)
+    # merge_all_chunks(mapping_df)
