@@ -1,6 +1,8 @@
 #raw data
 data/01_raw/
 data/03_chunks/raw_chunks
+data/02_catalogue/filtered
+data/02_catalogue/translator_catalog
 # Python cache
 __pycache__/
 *.pyc
