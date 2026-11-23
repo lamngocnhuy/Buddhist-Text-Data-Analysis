@@ -23,8 +23,8 @@ def work_frequency(texts, folders, ngram_range=(1, 3)):
 def select_char_ngrams(texts, folders, ngram_range=(1, 3), min_work_ratio=0.1, max_features=5000):
     table, n_works = work_frequency(texts, folders, ngram_range)
     min_works = max(2, int(np.ceil(min_work_ratio * n_works)))
-    kept = table[table["số tác phẩm"] >= min_works]
-    kept = kept.sort_values("số chunk", ascending=False).head(max_features)
+    kept = table[(table["số tác phẩm"] >= min_works) & ~table["ngram"].str.contains("〇")]
+    kept = kept.sort_values(["số chunk", "ngram"], ascending=[False, True]).head(max_features)
     return kept["ngram"].tolist(), min_works
 
 

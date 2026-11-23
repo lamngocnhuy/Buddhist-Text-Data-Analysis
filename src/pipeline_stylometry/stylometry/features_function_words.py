@@ -61,7 +61,7 @@ def select_function_words(texts, folders, labels, top_k=40, min_freq=0.5):
     table["điểm"] = table["phương sai giữa dịch giả"] / (table["phương sai trong tác phẩm"] + 1e-6)
 
     table = table[table["tần suất/1000"] >= min_freq]
-    table = table.sort_values("điểm", ascending=False).reset_index(drop=True)
+    table = table.sort_values(["điểm", "hư từ"], ascending=[False, True]).reset_index(drop=True)
     table["được chọn"] = table.index < top_k
     return table.round(4), table["hư từ"].head(top_k).tolist()
 

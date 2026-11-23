@@ -182,17 +182,18 @@ def evaluate_split(model, X, y, df):
     }
 
 
-def run_classifier(data, block_names=None, seeds=(0, 1, 2), n_splits=5, **model_kwargs):
+def run_classifier(data, block_names=None, seeds=(0, 1, 2), n_splits=5, groups=None, eval_splits=("val", "test"), **model_kwargs):
     blocks = data["blocks"]
     block_names = tuple(blocks) if block_names is None else tuple(block_names)
     X_train = select_columns(data["X_train"], blocks, block_names)
-    groups = data["df_train"]["folder"].to_numpy()
+    if groups is None:
+        groups = data["df_train"]["folder"].to_numpy()
 
     cv_folds, cv_seeds = cross_validate_model(X_train, data["y_train"], groups, seeds, n_splits, **model_kwargs)
     model = train_model(X_train, data["y_train"], **model_kwargs)
 
     result = {"model": model, "name": model_kwargs.get("name", "svm"), "block_names": block_names, "cv_folds": cv_folds, "cv_seeds": cv_seeds}
-    for split in ("val", "test"):
+    for split in eval_splits:
         if f"X_{split}" in data:
             X = select_columns(data[f"X_{split}"], blocks, block_names)
             result[split] = evaluate_split(model, X, data[f"y_{split}"], data[f"df_{split}"])
@@ -208,6 +209,23 @@ def score_without(split_result, folders):
         "F1 tác phẩm": round(f1_score(work["thực tế"], work["dự đoán"], average="macro"), 4),
         "số tác phẩm": len(work),
     }
+
+
+def score_by_length(split_result, min_chunks=3):
+    work = split_result["work_table"]
+    rows = []
+    for name, part in (("đủ dài", work[work["số chunk"] >= min_chunks]), ("quá ngắn", work[work["số chunk"] < min_chunks])):
+        if len(part) == 0:
+            continue
+        low, high = bootstrap_macro_f1(part["thực tế"], part["dự đoán"])
+        rows.append({
+            "nhóm": f"{name} (>= {min_chunks} chunk)" if name == "đủ dài" else f"{name} (< {min_chunks} chunk)",
+            "số tác phẩm": len(part),
+            "accuracy": round(float((part["thực tế"] == part["dự đoán"]).mean()), 4),
+            "macro-F1": round(f1_score(part["thực tế"], part["dự đoán"], average="macro"), 4),
+            "KTC95": f"{low:.3f} - {high:.3f}",
+        })
+    return pd.DataFrame(rows)
 
 
 def summarize_result(result):

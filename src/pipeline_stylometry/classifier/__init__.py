@@ -17,6 +17,7 @@ from .classifier import (
     evaluate_split,
     run_classifier,
     score_without,
+    score_by_length,
     summarize_result,
     save_result,
     load_model,

@@ -11,6 +11,7 @@ from .features_char_ngram import select_char_ngrams, build_char_ngram_vectorizer
 from .features_function_words import select_function_words, extract_function_word_features
 from .features_statistical import extract_statistical_features
 from .features_tacl import build_marker_vectorizer, marker_features
+from .mask import MASK, mask_content, top_chars, distort_text
 
 META_COLS = ["chunk_id", "folder", "translator", "n_chars", "formula", "topic_group", "attribution_status"]
 
@@ -18,40 +19,53 @@ DEFAULT_PARAMS = {
     "ngram_range": (1, 3),
     "max_features": 5000,
     "min_work_ratio": 0.1,
-    "fw_top_k": 40,
+    "fw_top_k": 60,
     "stat_len": 300,
     "mattr_window": 100,
     "dense_weight": 0.125,
     "tacl_weight": 0.5,
+    "mask": False,
+    "distort_top": 300,
 }
+
+
+def get_texts(df, p, keep=None):
+    texts = df["text_clean"].tolist()
+    if p.get("mask") == "distort":
+        return [distort_text(t, keep) for t in texts], texts
+    if p.get("mask", False):
+        texts = [mask_content(t) for t in texts]
+    plain = [t.replace(MASK, "") for t in texts]
+    return texts, plain
 
 
 def fit_features(df, markers=None, **params):
     p = {**DEFAULT_PARAMS, **params}
-    texts = df["text_clean"].tolist()
-    state = {"params": p}
+    keep = top_chars(df["text_clean"], df["folder"], p["distort_top"]) if p.get("mask") == "distort" else None
+    texts, plain = get_texts(df, p, keep)
+    state = {"params": p, "keep_chars": keep}
 
     vocab, state["char_min_works"] = select_char_ngrams(texts, df["folder"], p["ngram_range"], p["min_work_ratio"], p["max_features"])
     state["char_vectorizer"] = build_char_ngram_vectorizer(vocab, p["ngram_range"]).fit(texts)
 
-    state["fw_table"], state["fw_words"] = select_function_words(texts, df["folder"], df["translator"], p["fw_top_k"])
-    X_fw, _ = extract_function_word_features(texts, state["fw_words"])
+    state["fw_table"], state["fw_words"] = select_function_words(plain, df["folder"], df["translator"], p["fw_top_k"])
+    X_fw, _ = extract_function_word_features(plain, state["fw_words"])
     state["fw_scaler"] = StandardScaler().fit(X_fw)
 
-    X_stat, _ = extract_statistical_features(texts, p["stat_len"], p["mattr_window"])
+    X_stat, _ = extract_statistical_features(plain, p["stat_len"], p["mattr_window"])
     state["stat_scaler"] = StandardScaler().fit(X_stat)
 
     if markers is not None and len(markers):
         state["markers"] = markers
         state["marker_vectorizer"] = build_marker_vectorizer(markers)
-        _, X_density, _, _ = marker_features(texts, state["marker_vectorizer"], markers)
+        _, X_density, _, _ = marker_features(df["text_clean"].tolist(), state["marker_vectorizer"], markers)
         state["density_scaler"] = StandardScaler().fit(X_density)
     return state
 
 
 def transform_features(df, state):
     p = state["params"]
-    texts = df["text_clean"].tolist()
+    texts, plain = get_texts(df, p, state.get("keep_chars"))
     parts, names, blocks = [], [], {}
 
     def add(block, X, cols):
@@ -62,14 +76,14 @@ def transform_features(df, state):
 
     add("char", state["char_vectorizer"].transform(texts), get_char_feature_names(state["char_vectorizer"]))
 
-    X_fw, fw_names = extract_function_word_features(texts, state["fw_words"])
+    X_fw, fw_names = extract_function_word_features(plain, state["fw_words"])
     add("fw", normalize(state["fw_scaler"].transform(X_fw)) * p["dense_weight"], fw_names)
 
-    X_stat, stat_names = extract_statistical_features(texts, p["stat_len"], p["mattr_window"])
+    X_stat, stat_names = extract_statistical_features(plain, p["stat_len"], p["mattr_window"])
     add("stat", normalize(state["stat_scaler"].transform(X_stat)) * p["dense_weight"], stat_names)
 
     if "markers" in state:
-        X_marker, X_density, marker_names, density_names = marker_features(texts, state["marker_vectorizer"], state["markers"])
+        X_marker, X_density, marker_names, density_names = marker_features(df["text_clean"].tolist(), state["marker_vectorizer"], state["markers"])
         add("tacl", normalize(X_marker) * p["tacl_weight"], marker_names)
         add("tacl_density", normalize(state["density_scaler"].transform(X_density)) * p["dense_weight"], density_names)
 

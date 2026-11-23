@@ -10,11 +10,13 @@
   "mattr_window": 100,
   "dense_weight": 0.125,
   "tacl_weight": 0.5,
+  "mask": false,
+  "distort_top": 300,
   "blocks": {
     "char": 5000,
     "fw": 60,
     "stat": 13,
-    "tacl": 1610,
+    "tacl": 1622,
     "tacl_density": 6
   },
   "fw_words": [

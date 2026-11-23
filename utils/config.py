@@ -39,6 +39,8 @@ STYLOMETRY = {
     "mattr_window": 100,
     "dense_weight": 0.125,
     "tacl_weight": 0.5,
+    "mask": False,
+    "distort_top": 300,
 }
 
 TACL = {
@@ -52,22 +54,38 @@ CONTROL_FOLDERS = ("T1628", "T1629", "T0334", "T0335")
 PAIR = ("Xuanzang", "Yijing")
 
 CLASSIFIER = {
-    "C": 1.0,
+    "C": 3.0,
     "class_weight": "balanced",
     "max_iter": 5000,
     "random_state": 42,
-    "seeds": (0, 1, 2),
+    "seeds": (0, 1, 2, 3, 4),
     "n_splits": 5,
 }
 
 C_VALUES = (0.1, 0.3, 1.0, 3.0, 10.0)
 
 MODELS = {
-    "svm": {"C": 10.0},
+    "svm": {"C": 3.0},
     "lr": {"C": 100.0},
     "rf": {"n_estimators": 300},
     "xgb": {"n_estimators": 100, "max_depth": 4, "learning_rate": 0.2},
 }
 
 PARALLEL_MIN_COVER = 0.3
+MIN_WORK_CHUNKS = 3
 COMPARE_DIR = ROOT / "outputs" / "comparison"
+
+VARIANTS = {
+    "gốc": {"mask": False},
+    "che": {"mask": True},
+    "chỉ phong cách": {"mask": "distort"},
+}
+
+BOOTSTRAP = {"n": 2000, "seed": 0}
+REJECT = {"max_error": 0.03, "min_coverage": 0.5}
+
+SENSITIVITY = {
+    "fractions": (0.25, 0.5, 0.75, 1.0),
+    "seeds": (0, 1, 2),
+    "chunk_sizes": (250, 500, 750, 1000),
+}

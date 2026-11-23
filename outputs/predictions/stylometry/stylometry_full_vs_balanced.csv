@@ -1,5 +1,0 @@
-﻿tập train,mô hình,CV macro-F1,std fold,val F1 chunk,val F1 tác phẩm,test F1 chunk,test F1 tác phẩm,test KTC95 tác phẩm,test sạch F1 chunk,test sạch F1 tác phẩm
-cân bằng,LinearSVC,0.86,0.0727,0.9327,0.942,0.8927,0.8625,0.751 - 0.937,0.8927,0.8625
-cân bằng,Logistic Regression,0.8532,0.0733,0.9277,0.9149,0.892,0.8625,0.751 - 0.937,0.892,0.8625
-toàn bộ,LinearSVC,0.8821,0.0419,0.9503,0.9385,0.9094,0.8632,0.736 - 0.948,0.9094,0.8632
-toàn bộ,Logistic Regression,0.8688,0.0415,0.945,0.9247,0.9125,0.8632,0.739 - 0.949,0.9125,0.8632

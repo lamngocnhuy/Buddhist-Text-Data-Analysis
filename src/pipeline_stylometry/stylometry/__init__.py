@@ -39,6 +39,7 @@ from .features_tacl import (
     wallpaper_markers,
     summarize_markers,
 )
+from .mask import mask_content, MASK, DISTORT, top_chars, distort_text
 from .feature_extractor import (
     fit_features,
     transform_features,

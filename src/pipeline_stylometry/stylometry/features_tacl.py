@@ -72,7 +72,7 @@ def find_markers(diff_dir, train_folders, min_works=3, max_per_translator=300):
     markers = pd.concat(tables, ignore_index=True)
     markers = markers[markers["n_works"] >= min_works]
     markers = remove_nested(markers)
-    markers = markers.sort_values(["translator", "n_works", "total"], ascending=[True, False, False])
+    markers = markers.sort_values(["translator", "n_works", "total", "ngram"], ascending=[True, False, False, True])
     markers["rank"] = markers.groupby("translator").cumcount() + 1
     markers = markers[markers["rank"] <= max_per_translator].copy()
     chars = set(w for w in get_candidates()["hư từ"] if len(w) == 1)

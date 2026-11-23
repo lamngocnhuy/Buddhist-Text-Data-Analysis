@@ -1,5 +1,0 @@
-﻿mô hình,CV macro-F1,std fold,val F1 chunk,val F1 tác phẩm,test F1 chunk,test F1 tác phẩm,test KTC95 tác phẩm,test sạch F1 chunk,test sạch F1 tác phẩm,thời gian (giây)
-LinearSVC,0.86,0.0727,0.9327,0.942,0.8927,0.8625,0.751 - 0.937,0.8927,0.8625,8
-Logistic Regression,0.8532,0.0733,0.9277,0.9149,0.892,0.8625,0.751 - 0.937,0.892,0.8625,11
-Random Forest,0.7036,0.0863,0.8451,0.7856,0.7799,0.7478,0.621 - 0.846,0.7799,0.7478,16
-XGBoost,0.8025,0.0679,0.8966,0.8755,0.8556,0.8465,0.740 - 0.923,0.8556,0.8465,148

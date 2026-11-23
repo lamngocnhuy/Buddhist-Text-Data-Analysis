@@ -23,7 +23,7 @@ def check_topic_confound(df):
 
 
 def evaluate_topic_holdout(X, y, df, min_class=30, **model_kwargs):
-    topics, y = np.asarray(df["topic_group"]), np.asarray(y)
+    topics, y, folders = np.asarray(df["topic_group"]), np.asarray(y), np.asarray(df["folder"])
     rows = []
     for topic in pd.unique(topics):
         te = topics == topic
@@ -33,13 +33,28 @@ def evaluate_topic_holdout(X, y, df, min_class=30, **model_kwargs):
             continue
         keep = te & np.isin(y, labels)
         pred = build_svc(**model_kwargs).fit(X[tr], y[tr]).predict(X[keep])
+        work = pd.DataFrame({"folder": folders[keep], "y": y[keep], "pred": pred}).groupby("folder").agg(
+            y=("y", "first"), pred=("pred", lambda s: s.value_counts().index[0]))
         rows.append({
             "thể loại giữ lại": topic,
             "số chunk test": int(keep.sum()),
+            "số tác phẩm": len(work),
             "số dịch giả": len(labels),
             "macro-F1": round(f1_score(y[keep], pred, average="macro", labels=labels, zero_division=0), 4),
+            "macro-F1 tác phẩm": round(f1_score(work["y"], work["pred"], average="macro", labels=labels, zero_division=0), 4),
         })
-    return pd.DataFrame(rows).sort_values("số chunk test", ascending=False)
+    return pd.DataFrame(rows).sort_values("số chunk test", ascending=False).reset_index(drop=True)
+
+
+def summarize_topic_holdout(table):
+    weights = table["số chunk test"]
+    return pd.DataFrame([{
+        "số thể loại": len(table),
+        "macro-F1 chunk (TB)": round(table["macro-F1"].mean(), 4),
+        "macro-F1 chunk (trọng số theo chunk)": round(float(np.average(table["macro-F1"], weights=weights)), 4),
+        "macro-F1 tác phẩm (TB)": round(table["macro-F1 tác phẩm"].mean(), 4),
+        "macro-F1 tác phẩm (trọng số theo tác phẩm)": round(float(np.average(table["macro-F1 tác phẩm"], weights=table["số tác phẩm"])), 4),
+    }])
 
 
 def evaluate_pair(X_train, y_train, groups, X_test, y_test, pair=("Xuanzang", "Yijing"), seeds=(0, 1, 2), n_splits=5, **model_kwargs):
@@ -97,6 +112,26 @@ def predict_control(model, X_control, df_control):
     })
     work["đúng"] = work["thực tế"] == work["dự đoán đa số"]
     return work.join(share)
+
+
+def build_families(df, n=4, min_cover=0.3):
+    folders = list(dict.fromkeys(df["folder"]))
+    parent = {f: f for f in folders}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    pairs = find_parallel_works(df, df, n, min_cover)
+    for a, b in zip(pairs["tác phẩm"], pairs["tác phẩm giống"]):
+        parent[find(a)] = find(b)
+
+    family_id = {}
+    for f in folders:
+        family_id.setdefault(find(f), len(family_id))
+    return df["folder"].map(lambda f: family_id[find(f)])
 
 
 def work_grams(df, n=4):
