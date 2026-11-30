@@ -1,11 +1,11 @@
 ﻿mô hình,khối,CV macro-F1,std fold,val F1 chunk,val F1 tác phẩm,val KTC95 tác phẩm
-LinearSVC,char,0.8625,0.0668,0.9322,0.9441,0.884 - 0.990
+LinearSVC,char,0.8625,0.0668,0.9322,0.9441,0.878 - 0.990
 LinearSVC,fw,0.6588,0.0619,0.7499,0.7526,0.634 - 0.846
 LinearSVC,stat,0.2566,0.0605,0.2779,0.2035,0.120 - 0.275
 LinearSVC,tacl,0.6732,0.0396,0.5973,0.4883,0.384 - 0.581
 LinearSVC,tacl_density,0.7026,0.0402,0.6047,0.5162,0.408 - 0.614
-LinearSVC,char + fw,0.8586,0.069,0.9307,0.9441,0.884 - 0.990
-LinearSVC,char + fw + stat,0.86,0.068,0.9339,0.9441,0.884 - 0.990
-LinearSVC,char + tacl,0.8711,0.0625,0.9337,0.9534,0.895 - 1.000
-LinearSVC,char + fw + stat + tacl_density,0.878,0.0596,0.9354,0.9699,0.920 - 1.000
-LinearSVC,char + fw + stat + tacl + tacl_density,0.8788,0.0587,0.9344,0.9699,0.920 - 1.000
+LinearSVC,char + fw,0.8586,0.069,0.9307,0.9441,0.878 - 0.990
+LinearSVC,char + fw + stat,0.86,0.068,0.9339,0.9441,0.878 - 0.990
+LinearSVC,char + tacl,0.8711,0.0625,0.9337,0.9534,0.892 - 1.000
+LinearSVC,char + fw + stat + tacl_density,0.878,0.0596,0.9354,0.9699,0.917 - 1.000
+LinearSVC,char + fw + stat + tacl + tacl_density,0.8788,0.0587,0.9344,0.9699,0.917 - 1.000

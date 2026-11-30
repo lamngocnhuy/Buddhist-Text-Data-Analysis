@@ -138,7 +138,7 @@ def work_grams(df, n=4):
     grams = {}
     for folder, texts in df.groupby("folder")["text_clean"]:
         text = "".join(texts)
-        grams[folder] = set(hash(text[i:i + n]) for i in range(len(text) - n + 1))
+        grams[folder] = set(text[i:i + n] for i in range(len(text) - n + 1))
     return grams
 
 

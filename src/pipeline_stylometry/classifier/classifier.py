@@ -148,13 +148,13 @@ def predict_by_work(model, X_test, df_test):
 
 def bootstrap_macro_f1(y_true, y_pred, n=2000, seed=0):
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    labels = np.unique(y_true)
     rng = np.random.default_rng(seed)
 
     scores = []
     for _ in range(n):
-        idx = rng.integers(0, len(y_true), len(y_true))
-        if len(set(y_true[idx])) > 1:
-            scores.append(f1_score(y_true[idx], y_pred[idx], average="macro"))
+        idx = rng.choice(len(y_true), len(y_true))
+        scores.append(f1_score(y_true[idx], y_pred[idx], labels=labels, average="macro", zero_division=0))
     low, high = np.percentile(scores, [2.5, 97.5])
     return float(low), float(high)
 
@@ -177,7 +177,7 @@ def evaluate_split(model, X, y, df):
         "f1_chunk": float(f1_score(y, y_pred, average="macro")),
         "work_table": work,
         "f1_work": float(f1_score(work["thực tế"], work["dự đoán"], average="macro")),
-        "work_ci95": bootstrap_macro_f1(work["thực tế"], work["dự đoán"]),
+        "work_ci95": bootstrap_macro_f1(work.sort_values("folder")["thực tế"], work.sort_values("folder")["dự đoán"]),
         "df": df,
     }
 

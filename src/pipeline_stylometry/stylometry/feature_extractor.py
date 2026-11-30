@@ -11,7 +11,7 @@ from .features_char_ngram import select_char_ngrams, build_char_ngram_vectorizer
 from .features_function_words import select_function_words, extract_function_word_features
 from .features_statistical import extract_statistical_features
 from .features_tacl import build_marker_vectorizer, marker_features
-from .mask import MASK, mask_content, top_chars, distort_text
+from .distort import top_chars, distort_text
 
 META_COLS = ["chunk_id", "folder", "translator", "n_chars", "formula", "topic_group", "attribution_status"]
 
@@ -24,24 +24,21 @@ DEFAULT_PARAMS = {
     "mattr_window": 100,
     "dense_weight": 0.125,
     "tacl_weight": 0.5,
-    "mask": False,
+    "distort": False,
     "distort_top": 300,
 }
 
 
 def get_texts(df, p, keep=None):
     texts = df["text_clean"].tolist()
-    if p.get("mask") == "distort":
+    if p["distort"]:
         return [distort_text(t, keep) for t in texts], texts
-    if p.get("mask", False):
-        texts = [mask_content(t) for t in texts]
-    plain = [t.replace(MASK, "") for t in texts]
-    return texts, plain
+    return texts, texts
 
 
 def fit_features(df, markers=None, **params):
     p = {**DEFAULT_PARAMS, **params}
-    keep = top_chars(df["text_clean"], df["folder"], p["distort_top"]) if p.get("mask") == "distort" else None
+    keep = top_chars(df["text_clean"], df["folder"], p["distort_top"]) if p["distort"] else None
     texts, plain = get_texts(df, p, keep)
     state = {"params": p, "keep_chars": keep}
 

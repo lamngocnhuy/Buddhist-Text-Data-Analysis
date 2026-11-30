@@ -39,7 +39,7 @@ STYLOMETRY = {
     "mattr_window": 100,
     "dense_weight": 0.125,
     "tacl_weight": 0.5,
-    "mask": False,
+    "distort": False,
     "distort_top": 300,
 }
 
@@ -76,9 +76,8 @@ MIN_WORK_CHUNKS = 3
 COMPARE_DIR = ROOT / "outputs" / "comparison"
 
 VARIANTS = {
-    "gốc": {"mask": False},
-    "che": {"mask": True},
-    "chỉ phong cách": {"mask": "distort"},
+    "gốc": {"distort": False},
+    "chỉ phong cách": {"distort": True},
 }
 
 BOOTSTRAP = {"n": 2000, "seed": 0}

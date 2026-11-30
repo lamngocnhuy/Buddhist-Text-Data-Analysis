@@ -5,10 +5,10 @@
   "std fold": 0.091,
   "val F1 chunk": 0.9339,
   "val F1 tác phẩm": 0.9441,
-  "val KTC95 tác phẩm": "0.884 - 0.990",
+  "val KTC95 tác phẩm": "0.878 - 0.990",
   "test F1 chunk": 0.895,
   "test F1 tác phẩm": 0.8733,
-  "test KTC95 tác phẩm": "0.761 - 0.947",
+  "test KTC95 tác phẩm": "0.757 - 0.947",
   "cv_folds": [
     0.9296819780803527,
     0.7818932311602809,
