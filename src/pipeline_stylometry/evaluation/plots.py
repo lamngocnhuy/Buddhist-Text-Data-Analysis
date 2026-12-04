@@ -102,3 +102,36 @@ def plot_curve(table, x, y="macro-F1", hue=None, title="", save_path=None):
     ax.grid(alpha=0.3)
     fig.tight_layout()
     return _save(fig, save_path)
+
+
+def plot_leave_one_topic_out(table, cv_value=None, save_path=None):
+    topic_col = "thể loại giữ lại"
+    score_col = "macro-F1"
+    work_col = "số tác phẩm"
+    chunk_col = "số chunk test"
+
+    plot_table = table.sort_values(chunk_col, ascending=True).copy()
+    fig, ax = plt.subplots(figsize=(10, 6))
+    y = np.arange(len(plot_table))
+    ax.barh(y, plot_table[score_col], height=0.48, color="#4C91C9")
+
+    for i, (_, row) in enumerate(plot_table.iterrows()):
+        ax.text(row[score_col] + 0.012, i,
+                f"{row[score_col]:.3f} (n={int(row[work_col])})",
+                va="center", fontsize=8)
+
+    if cv_value is not None:
+        ax.axvline(cv_value, color="#F46A6A", linestyle="--", linewidth=1.2)
+        ax.text(cv_value + 0.008, 0.02, f"CV thông thường {cv_value:.3f}",
+                transform=ax.get_xaxis_transform(), va="bottom", fontsize=7,
+                color="#666666")
+
+    ax.set_yticks(y)
+    ax.set_yticklabels(plot_table[topic_col], fontsize=8)
+    ax.set_xlim(0, 1.20)
+    ax.set_xticks(np.arange(0, 1.21, 0.2))
+    ax.set_xlabel("Macro-F1 (cấp chunk) khi giữ lại thể loại làm tập kiểm tra")
+    ax.grid(axis="x", linestyle="-", linewidth=0.8, alpha=0.35)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    return _save(fig, save_path)

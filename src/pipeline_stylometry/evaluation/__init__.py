@@ -31,6 +31,7 @@ from .plots import (
     plot_features,
     plot_work_dendrogram,
     plot_curve,
+    plot_leave_one_topic_out,
 )
 from .compare import (
     make_test_manifest,

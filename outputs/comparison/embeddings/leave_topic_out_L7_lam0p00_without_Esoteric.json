@@ -1,0 +1,70 @@
+{
+  "skip_topics": [
+    "Esoteric"
+  ],
+  "n_works": 281,
+  "macro_f1": 0.7950581769123618,
+  "accuracy": 0.8113879003558719,
+  "folds": [
+    {
+      "topic_group": "Abhidharma",
+      "n_works": 15,
+      "accuracy": 0.933
+    },
+    {
+      "topic_group": "Dharani",
+      "n_works": 10,
+      "accuracy": 0.4
+    },
+    {
+      "topic_group": "Doctrinal",
+      "n_works": 6,
+      "accuracy": 0.667
+    },
+    {
+      "topic_group": "Madhyamaka",
+      "n_works": 5,
+      "accuracy": 1.0
+    },
+    {
+      "topic_group": "Mahayana",
+      "n_works": 137,
+      "accuracy": 0.854
+    },
+    {
+      "topic_group": "Mahayana_Sastra",
+      "n_works": 17,
+      "accuracy": 0.824
+    },
+    {
+      "topic_group": "Medicine",
+      "n_works": 3,
+      "accuracy": 1.0
+    },
+    {
+      "topic_group": "Meditation",
+      "n_works": 23,
+      "accuracy": 0.826
+    },
+    {
+      "topic_group": "Narrative",
+      "n_works": 16,
+      "accuracy": 0.625
+    },
+    {
+      "topic_group": "Prajnaparamita",
+      "n_works": 13,
+      "accuracy": 0.769
+    },
+    {
+      "topic_group": "Vinaya",
+      "n_works": 17,
+      "accuracy": 0.588
+    },
+    {
+      "topic_group": "Yogacara",
+      "n_works": 19,
+      "accuracy": 0.947
+    }
+  ]
+}

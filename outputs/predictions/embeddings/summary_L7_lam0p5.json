@@ -1,0 +1,165 @@
+{
+  "config": {
+    "layer": 7,
+    "lambda": 0.5,
+    "model": "Jihuai/bert-ancient-chinese",
+    "max_length": 512,
+    "seed": 42
+  },
+  "data": {
+    "train_docs": 263,
+    "val_docs": 86,
+    "test_docs": 88,
+    "control_ids_excluded": [
+      "T0334",
+      "T0335",
+      "T1628",
+      "T1629"
+    ],
+    "common_topics": [
+      "Abhidharma",
+      "Esoteric",
+      "Mahayana",
+      "Mahayana_Sastra",
+      "Meditation",
+      "Narrative",
+      "Prajnaparamita",
+      "Vinaya",
+      "Yogacara"
+    ]
+  },
+  "translator_ci_bootstrap": [
+    {
+      "split": "Val",
+      "level": "document",
+      "metric": "accuracy",
+      "point": 0.9651162790697675,
+      "ci_low": 0.9186046511627907,
+      "ci_high": 1.0
+    },
+    {
+      "split": "Val",
+      "level": "document",
+      "metric": "macro_f1",
+      "point": 0.9557980599647267,
+      "ci_low": 0.8949855222961413,
+      "ci_high": 1.0
+    },
+    {
+      "split": "Val",
+      "level": "chunk",
+      "metric": "accuracy",
+      "point": 0.8678653909600792,
+      "ci_low": 0.7626351603421354,
+      "ci_high": 0.9277794368838584
+    },
+    {
+      "split": "Val",
+      "level": "chunk",
+      "metric": "macro_f1",
+      "point": 0.8556882556702439,
+      "ci_low": 0.6423434394501255,
+      "ci_high": 0.8949240425458226
+    },
+    {
+      "split": "Test",
+      "level": "document",
+      "metric": "accuracy",
+      "point": 0.8522727272727273,
+      "ci_low": 0.7727272727272727,
+      "ci_high": 0.9204545454545454
+    },
+    {
+      "split": "Test",
+      "level": "document",
+      "metric": "macro_f1",
+      "point": 0.8166028726398235,
+      "ci_low": 0.6914233935181119,
+      "ci_high": 0.9016255851358468
+    },
+    {
+      "split": "Test",
+      "level": "chunk",
+      "metric": "accuracy",
+      "point": 0.9068296189791517,
+      "ci_low": 0.7902832989927245,
+      "ci_high": 0.9509639457283229
+    },
+    {
+      "split": "Test",
+      "level": "chunk",
+      "metric": "macro_f1",
+      "point": 0.8179261532109345,
+      "ci_low": 0.6888350235848039,
+      "ci_high": 0.8655592735434895
+    }
+  ],
+  "topic_ci": [
+    {
+      "split": "Val",
+      "task": "topic",
+      "level": "document",
+      "metric": "accuracy",
+      "point": 0.5802469135802469,
+      "ci_low": 0.4691358024691358,
+      "ci_high": 0.6790123456790124,
+      "method": "bootstrap_percentile"
+    },
+    {
+      "split": "Val",
+      "task": "topic",
+      "level": "document",
+      "metric": "macro_f1",
+      "point": 0.5039442372775707,
+      "ci_low": 0.3298808834962221,
+      "ci_high": 0.6057512449424215,
+      "method": "bootstrap_percentile"
+    },
+    {
+      "split": "Val",
+      "task": "translator",
+      "level": "document",
+      "metric": "accuracy_wilson",
+      "point": 0.9651162790697675,
+      "ci_low": 0.9023912889743924,
+      "ci_high": 0.9880662019225916,
+      "method": "wilson"
+    },
+    {
+      "split": "Test",
+      "task": "topic",
+      "level": "document",
+      "metric": "accuracy",
+      "point": 0.5256410256410257,
+      "ci_low": 0.41025641025641024,
+      "ci_high": 0.6410256410256411,
+      "method": "bootstrap_percentile"
+    },
+    {
+      "split": "Test",
+      "task": "topic",
+      "level": "document",
+      "metric": "macro_f1",
+      "point": 0.45568382235048904,
+      "ci_low": 0.3064220270470271,
+      "ci_high": 0.5560076127576127,
+      "method": "bootstrap_percentile"
+    },
+    {
+      "split": "Test",
+      "task": "translator",
+      "level": "document",
+      "metric": "accuracy_wilson",
+      "point": 0.8522727272727273,
+      "ci_low": 0.7634888952813075,
+      "ci_high": 0.9115874895684275,
+      "method": "wilson"
+    }
+  ],
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "sklearn": "1.6.1",
+    "transformers": "5.20.2"
+  }
+}

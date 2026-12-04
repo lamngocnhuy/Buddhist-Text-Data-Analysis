@@ -12,9 +12,6 @@ from utils.config import (
 )
 
 
-# =========================================================
-# Document statistics
-# =========================================================
 
 def get_n_chars(entry):
     return sum(
@@ -26,10 +23,6 @@ def get_n_chars(entry):
 def get_n_chunks(entry):
     return len(entry["chunks"])
 
-
-# =========================================================
-# Một lần chia 60 / 20 / 20
-# =========================================================
 
 def split_once(folders_df, random_state):
 
@@ -50,9 +43,7 @@ def split_once(folders_df, random_state):
     return train_df, val_df, test_df
 
 
-# =========================================================
-# Đo độ lệch độ dài / số chunk giữa các split
-# =========================================================
+
 
 def distribution_score(train_df, val_df, test_df):
 
@@ -83,9 +74,7 @@ def distribution_score(train_df, val_df, test_df):
     return score
 
 
-# =========================================================
-# Thử nhiều seed và chọn split cân bằng hơn
-# =========================================================
+
 
 def find_best_split(
     folders_df,
@@ -132,16 +121,7 @@ def find_best_split(
     )
 
 
-# =========================================================
-# Main
-# =========================================================
-
 def build_and_save_split():
-
-    # -----------------------------------------------------
-    # Load merged data
-    # -----------------------------------------------------
-
     with open(
         MERGED_FILE,
         encoding="utf-8"
@@ -169,9 +149,7 @@ def build_and_save_split():
         .value_counts()
     )
 
-    # -----------------------------------------------------
-    # Kiểm tra document
-    # -----------------------------------------------------
+
 
     assert folders_df["folder"].is_unique, \
         "Có folder bị lặp trong merged!"
@@ -184,10 +162,6 @@ def build_and_save_split():
         == 1
     ), "Có folder thuộc nhiều translator!"
 
-    # -----------------------------------------------------
-    # Tìm split
-    # -----------------------------------------------------
-
     (
         train_folders_df,
         val_folders_df,
@@ -198,9 +172,7 @@ def build_and_save_split():
         n_trials=500
     )
 
-    # -----------------------------------------------------
-    # Folder sets
-    # -----------------------------------------------------
+
 
     train_set = set(
         train_folders_df["folder"]
@@ -214,9 +186,7 @@ def build_and_save_split():
         test_folders_df["folder"]
     )
 
-    # -----------------------------------------------------
-    # Kiểm tra leakage
-    # -----------------------------------------------------
+
 
     assert train_set.isdisjoint(val_set)
     assert train_set.isdisjoint(test_set)
@@ -224,9 +194,6 @@ def build_and_save_split():
 
     print("\nOverlap check: PASSED")
 
-    # -----------------------------------------------------
-    # Lấy toàn bộ document tương ứng
-    # -----------------------------------------------------
 
     train_entries = [
         e for e in merged
@@ -243,9 +210,6 @@ def build_and_save_split():
         if e["folder"] in test_set
     ]
 
-    # -----------------------------------------------------
-    # Save
-    # -----------------------------------------------------
 
     OUTPUT_TRAIN.parent.mkdir(
         parents=True,
@@ -288,9 +252,7 @@ def build_and_save_split():
             indent=2
         )
 
-    # -----------------------------------------------------
-    # Save split info
-    # -----------------------------------------------------
+
 
     split_info = pd.concat(
         [
@@ -313,9 +275,7 @@ def build_and_save_split():
         encoding="utf-8-sig"
     )
 
-    # -----------------------------------------------------
-    # Summary
-    # -----------------------------------------------------
+
 
     print("\nSelected seed:", seed)
 
@@ -356,9 +316,6 @@ def build_and_save_split():
     )
 
 
-# =========================================================
-# Run
-# =========================================================
 
 if __name__ == "__main__":
     build_and_save_split()

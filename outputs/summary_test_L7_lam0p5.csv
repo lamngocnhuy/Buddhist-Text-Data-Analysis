@@ -1,0 +1,4 @@
+﻿mức,số mẫu,accuracy,macro-F1
+Dịch giả - chunk,6955,0.9068,0.8179
+Dịch giả - tài liệu,88,0.8523,0.8166
+Chủ đề chung - tài liệu,78,0.5256,0.4557

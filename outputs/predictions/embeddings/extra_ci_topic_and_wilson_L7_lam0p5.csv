@@ -1,0 +1,7 @@
+﻿split,task,level,metric,point,ci_low,ci_high,method
+Val,topic,document,accuracy,0.5802469135802469,0.4691358024691358,0.6790123456790124,bootstrap_percentile
+Val,topic,document,macro_f1,0.5039442372775707,0.3298808834962221,0.6057512449424215,bootstrap_percentile
+Val,translator,document,accuracy_wilson,0.9651162790697675,0.9023912889743924,0.9880662019225916,wilson
+Test,topic,document,accuracy,0.5256410256410257,0.41025641025641024,0.6410256410256411,bootstrap_percentile
+Test,topic,document,macro_f1,0.45568382235048904,0.3064220270470271,0.5560076127576127,bootstrap_percentile
+Test,translator,document,accuracy_wilson,0.8522727272727273,0.7634888952813075,0.9115874895684275,wilson

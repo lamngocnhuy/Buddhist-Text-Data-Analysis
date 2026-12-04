@@ -1,0 +1,14 @@
+﻿topic_group,n_works,accuracy
+Medicine,3,1.0
+Madhyamaka,5,0.8
+Doctrinal,6,0.667
+Dharani,10,0.4
+Prajnaparamita,13,0.769
+Abhidharma,15,0.933
+Narrative,16,0.625
+Mahayana_Sastra,17,0.765
+Vinaya,17,0.588
+Yogacara,19,0.947
+Meditation,23,0.826
+Esoteric,59,0.983
+Mahayana,137,0.861
